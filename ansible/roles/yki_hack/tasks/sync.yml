@@ -1,0 +1,141 @@
+---
+# SPDX-License-Identifier: Apache-2.0
+
+- name: yki-hack | sync | inspect check-mode synchronization directories
+  ansible.builtin.stat:
+    path: "{{ item }}"
+  loop:
+    - "{{ _yki_hack_app_dir }}"
+    - "{{ _yki_hack_data_dir }}"
+  register: _yki_hack_check_sync_directory_stats
+  loop_control:
+    label: "{{ item }}"
+  when: ansible_check_mode
+
+- name: yki-hack | sync | inspect check-mode controller rsync
+  ansible.builtin.command:
+    argv:
+      - rsync
+      - --version
+  delegate_to: localhost
+  become: false
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  register: _yki_hack_sync_controller_rsync_check
+  when: ansible_check_mode
+
+- name: yki-hack | sync | inspect check-mode managed-host rsync
+  ansible.builtin.command:
+    argv:
+      - rsync
+      - --version
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  register: _yki_hack_sync_managed_host_rsync_check
+  when: ansible_check_mode
+
+- name: yki-hack | sync | synchronize application source
+  ansible.posix.synchronize:
+    src: "{{ yki_hack_project_src }}/"
+    dest: "{{ _yki_hack_app_dir }}/"
+    archive: true
+    owner: false
+    group: false
+    delete: "{{ yki_hack_sync_delete }}"
+    use_ssh_args: true
+    ssh_connection_multiplexing: true
+    rsync_opts: >-
+      {{
+        (yki_hack_sync_excludes
+         | map('regex_replace', '^', '--exclude=')
+         | list)
+        + ['--chmod=D750,F640', '--delete-excluded', '--filter=P_/data/']
+      }}
+  notify: yki-hack | handlers | restart service
+  when: >-
+    not ansible_check_mode or
+    (
+      (
+        _yki_hack_check_sync_directory_stats.results[0].stat.isdir
+        | default(false)
+      ) and
+      _yki_hack_sync_controller_rsync_check.rc | default(1) == 0 and
+      _yki_hack_sync_managed_host_rsync_check.rc | default(1) == 0
+    )
+
+- name: yki-hack | sync | preview data synchronization
+  ansible.posix.synchronize:
+    src: "{{ yki_hack_data_src }}/"
+    dest: "{{ _yki_hack_data_dir }}/"
+    archive: true
+    owner: false
+    group: false
+    checksum: true
+    delete: "{{ yki_hack_data_sync_delete }}"
+    use_ssh_args: true
+    ssh_connection_multiplexing: true
+    rsync_opts: >-
+      {{
+        yki_hack_data_rsync_opts
+        + ['--exclude=/codex/auth.json', '--dry-run']
+      }}
+  register: _yki_hack_data_sync_preview
+  changed_when: false
+  when:
+    - yki_hack_sync_data | bool
+    - >-
+      not ansible_check_mode or
+      (
+        (
+          _yki_hack_check_sync_directory_stats.results[1].stat.isdir
+          | default(false)
+        ) and
+        _yki_hack_sync_controller_rsync_check.rc | default(1) == 0 and
+        _yki_hack_sync_managed_host_rsync_check.rc | default(1) == 0
+      )
+
+- name: yki-hack | sync | determine whether data differs
+  ansible.builtin.set_fact:
+    _yki_hack_data_needs_sync: >-
+      {{ (_yki_hack_data_sync_preview.msg | default('') | trim | length) > 0 }}
+  when: yki_hack_sync_data | bool
+
+- name: yki-hack | sync | inspect existing systemd unit
+  ansible.builtin.stat:
+    path: "{{ _yki_hack_systemd_unit_path }}"
+  register: _yki_hack_unit_stat_before_data_sync
+  when:
+    - yki_hack_sync_data | bool
+    - _yki_hack_data_needs_sync | default(false)
+
+- name: yki-hack | sync | stop service before changing data
+  ansible.builtin.systemd:
+    name: "{{ _yki_hack_systemd_unit }}"
+    state: stopped
+  when:
+    - yki_hack_sync_data | bool
+    - _yki_hack_data_needs_sync | default(false)
+    - _yki_hack_unit_stat_before_data_sync.stat.exists | default(false)
+
+- name: yki-hack | sync | synchronize runtime data
+  ansible.posix.synchronize:
+    src: "{{ yki_hack_data_src }}/"
+    dest: "{{ _yki_hack_data_dir }}/"
+    archive: true
+    owner: false
+    group: false
+    checksum: true
+    delete: "{{ yki_hack_data_sync_delete }}"
+    use_ssh_args: true
+    ssh_connection_multiplexing: true
+    rsync_opts: >-
+      {{
+        yki_hack_data_rsync_opts
+        + ['--exclude=/codex/auth.json']
+      }}
+  when:
+    - yki_hack_sync_data | bool
+    - _yki_hack_data_needs_sync | default(false)
+  notify: yki-hack | handlers | restart service

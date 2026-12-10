@@ -1,0 +1,194 @@
+---
+# SPDX-License-Identifier: Apache-2.0
+
+- name: yki-hack | preflight | validate target platform
+  ansible.builtin.assert:
+    that:
+      - ansible_facts.os_family == 'Debian'
+      - ansible_facts.service_mgr == 'systemd'
+    fail_msg: >-
+      yki_hack supports Debian-family systems managed by systemd.
+    quiet: true
+
+- name: yki-hack | preflight | validate role variables
+  ansible.builtin.assert:
+    that:
+      - yki_hack_install_dir is string
+      - yki_hack_install_dir.startswith('/')
+      - yki_hack_project_src is string
+      - yki_hack_project_src | length > 0
+      - yki_hack_environment is mapping
+      - yki_hack_data_rsync_opts is sequence
+      - yki_hack_data_rsync_opts is not string
+      - yki_hack_required_environment is sequence
+      - yki_hack_required_environment is not string
+      - yki_hack_container_command is sequence
+      - yki_hack_container_command is not string
+      - yki_hack_log_driver in ['journald', 'k8s-file', 'none', 'passthrough', 'passthrough-tty']
+      - yki_hack_extra_volumes is sequence
+      - yki_hack_extra_volumes is not string
+      - yki_hack_extra_args is sequence
+      - yki_hack_extra_args is not string
+      - yki_hack_codex_credentials_dir is string
+      - >-
+        (yki_hack_codex_credentials_dir | length == 0) or
+        yki_hack_codex_credentials_dir.startswith('/')
+      - yki_hack_restart_sec | int >= 1
+    fail_msg: >-
+      Invalid yki_hack role variable types or values. See defaults/main.yml.
+    quiet: true
+
+- name: yki-hack | preflight | validate required runtime environment
+  ansible.builtin.assert:
+    that:
+      - item in yki_hack_environment
+      - yki_hack_environment[item] | string | length > 0
+    fail_msg: >-
+      yki_hack_environment must define the non-empty {{ item }} value.
+    quiet: true
+  loop: "{{ yki_hack_required_environment }}"
+  loop_control:
+    label: "{{ item }}"
+  no_log: true
+
+- name: yki-hack | preflight | validate runtime access selector lists
+  vars:
+    _yki_hack_trusted_access_selectors: >-
+      {{ yki_hack_environment.get('YKI_ALLOWED_USER_IDS', '[]') | from_json }}
+    _yki_hack_untrusted_access_selectors: >-
+      {{ yki_hack_environment.get('YKI_UNTRUSTED_USER_IDS', '[]') | from_json }}
+  ansible.builtin.assert:
+    that:
+      - _yki_hack_trusted_access_selectors is sequence
+      - _yki_hack_trusted_access_selectors is not string
+      - _yki_hack_untrusted_access_selectors is sequence
+      - _yki_hack_untrusted_access_selectors is not string
+      - >-
+        (_yki_hack_trusted_access_selectors | length) +
+        (_yki_hack_untrusted_access_selectors | length) > 0
+    fail_msg: >-
+      YKI_ALLOWED_USER_IDS and YKI_UNTRUSTED_USER_IDS must be JSON lists whose
+      union contains at least one selector for the normal bot command.
+    quiet: true
+  when: yki_hack_container_command | length == 0
+  no_log: true
+
+- name: yki-hack | preflight | validate Codex source and managed home separation
+  ansible.builtin.assert:
+    that:
+      - >-
+        not (_yki_hack_codex_home_enabled | bool) or
+        (yki_hack_codex_credentials_dir != _yki_hack_codex_home_dir)
+    fail_msg: >-
+      yki_hack_codex_credentials_dir must be outside the role-managed writable
+      Codex home.
+    quiet: true
+  no_log: true
+
+- name: yki-hack | preflight | validate environment entries
+  ansible.builtin.assert:
+    that:
+      - item.key is match('^[A-Za-z_][A-Za-z0-9_]*$')
+      - "'\n' not in (item.value | string)"
+      - "'\r' not in (item.value | string)"
+    fail_msg: >-
+      yki_hack_environment keys must be valid environment names and values
+      must not contain line breaks.
+    quiet: true
+  loop: "{{ yki_hack_environment | dict2items }}"
+  loop_control:
+    label: "{{ item.key }}"
+  no_log: true
+
+- name: yki-hack | preflight | inspect controller project source
+  ansible.builtin.stat:
+    path: "{{ yki_hack_project_src }}"
+  delegate_to: localhost
+  become: false
+  register: _yki_hack_project_src_stat
+
+- name: yki-hack | preflight | validate controller project source
+  ansible.builtin.assert:
+    that:
+      - _yki_hack_project_src_stat.stat.exists
+      - _yki_hack_project_src_stat.stat.isdir
+    fail_msg: >-
+      yki_hack_project_src must point to an existing controller-side directory.
+    quiet: true
+
+- name: yki-hack | preflight | inspect controller data source
+  ansible.builtin.stat:
+    path: "{{ yki_hack_data_src }}"
+  delegate_to: localhost
+  become: false
+  register: _yki_hack_data_src_stat
+  when: yki_hack_sync_data | bool
+
+- name: yki-hack | preflight | validate controller data source
+  ansible.builtin.assert:
+    that:
+      - _yki_hack_data_src_stat.stat.exists
+      - _yki_hack_data_src_stat.stat.isdir
+    fail_msg: >-
+      yki_hack_data_src must point to an existing controller-side directory
+      when yki_hack_sync_data is enabled.
+    quiet: true
+  when: yki_hack_sync_data | bool
+
+- name: yki-hack | preflight | inspect controller service account key
+  ansible.builtin.stat:
+    path: "{{ yki_hack_google_service_account_key_src }}"
+  delegate_to: localhost
+  become: false
+  register: _yki_hack_google_key_src_stat
+  when: yki_hack_google_service_account_key_src | length > 0
+
+- name: yki-hack | preflight | validate controller service account key
+  ansible.builtin.assert:
+    that:
+      - _yki_hack_google_key_src_stat.stat.exists
+      - _yki_hack_google_key_src_stat.stat.isreg
+    fail_msg: >-
+      yki_hack_google_service_account_key_src must point to an existing
+      controller-side file.
+    quiet: true
+  when: yki_hack_google_service_account_key_src | length > 0
+
+- name: yki-hack | preflight | inspect managed-host Codex credentials directory
+  ansible.builtin.stat:
+    path: "{{ yki_hack_codex_credentials_dir }}"
+    follow: true
+  register: _yki_hack_codex_credentials_dir_stat
+  when: _yki_hack_codex_home_enabled | bool
+  no_log: true
+
+- name: yki-hack | preflight | validate managed-host Codex credentials directory
+  ansible.builtin.assert:
+    that:
+      - _yki_hack_codex_credentials_dir_stat.stat.exists
+      - _yki_hack_codex_credentials_dir_stat.stat.isdir
+    fail_msg: >-
+      yki_hack_codex_credentials_dir must point to an existing managed-host
+      Codex home when Codex management is enabled.
+    quiet: true
+  when: _yki_hack_codex_home_enabled | bool
+  no_log: true
+
+- name: yki-hack | preflight | inspect managed-host Codex auth file
+  ansible.builtin.stat:
+    path: "{{ yki_hack_codex_credentials_dir }}/auth.json"
+    follow: true
+  register: _yki_hack_codex_auth_file_stat
+  when: _yki_hack_codex_home_enabled | bool
+  no_log: true
+
+- name: yki-hack | preflight | validate managed-host Codex auth file
+  ansible.builtin.assert:
+    that:
+      - _yki_hack_codex_auth_file_stat.stat.exists
+      - _yki_hack_codex_auth_file_stat.stat.isreg
+    fail_msg: >-
+      yki_hack_codex_credentials_dir must contain a regular auth.json file.
+    quiet: true
+  when: _yki_hack_codex_home_enabled | bool
+  no_log: true

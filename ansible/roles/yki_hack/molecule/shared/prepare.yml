@@ -1,0 +1,23 @@
+---
+- name: Prepare
+  hosts: all
+  gather_facts: false
+  vars_files:
+    - vars/common.yml
+  tasks:
+    - name: Create managed-host Codex credentials directory
+      ansible.builtin.file:
+        path: "{{ yki_hack_molecule_codex_credentials_dir }}"
+        state: directory
+        owner: root
+        group: root
+        mode: "0700"
+
+    - name: Stage real Codex auth on the managed test host
+      ansible.builtin.copy:
+        src: "{{ yki_hack_molecule_codex_auth_controller_src }}"
+        dest: "{{ yki_hack_molecule_codex_credentials_dir }}/auth.json"
+        owner: root
+        group: root
+        mode: "0600"
+      no_log: true

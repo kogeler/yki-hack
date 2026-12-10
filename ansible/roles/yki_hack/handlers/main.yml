@@ -1,0 +1,16 @@
+---
+# SPDX-License-Identifier: Apache-2.0
+
+- name: yki-hack | handlers | restart service
+  ansible.builtin.systemd:
+    name: "{{ _yki_hack_systemd_unit }}"
+    enabled: true
+    daemon_reload: true
+    state: restarted
+  register: _yki_hack_restart_service
+  until: _yki_hack_restart_service is succeeded
+  retries: 6
+  delay: 5
+  when: >-
+    not ansible_check_mode or
+    (_yki_hack_systemd_unit_existed_before_config | default(false))

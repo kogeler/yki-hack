@@ -1,0 +1,197 @@
+{
+  "baseline_id": "prompt-system-phase0-2026-08-25",
+  "fingerprint": {
+    "inventory_version": 1,
+    "policy_sources": {
+      "LEARNER_FLOW_CONTRACT.md": "122a2f6046e065579f87b69c052f824a468847290ac9f0602f2df5959f5a8dc5",
+      "LIVE_TEST_CONTRACT.md": "12b41beceb7847f2ef4a206e535f4359c5e1a4ddc380f472976c6ab3bd8c190d",
+      "LLM_CONTENT_CONTRACT.md": "97b91dd8544dc7c4802fd2c2a17a8805315af70e9ad871b522dde5f773f2790d",
+      "OBSERVABILITY_CONTRACT.md": "523ea3f8cd435062ddc2e5d074bf85df8e21acb2ce927267c258efffad2b8bf3",
+      "PREFETCH_CONTRACT.md": "fbb535a71691347d9b226df313c44af9445b5e998449ada003fdb928e1353914",
+      "STORAGE_CONTRACT.md": "2da90bebd546e17a229f3453480826f02790dfa791ecea0c650defeb979b947a",
+      "content/lemma_form_catalog.yml": "b81a8211511704a13555e46bb01113639898f421dc8e9cecf43522bc87949b30",
+      "content/themes.toml": "6817e21c7772c567f834a14e106191c49d5d0a19d9ed77f328b2bc2f9c3df5c5",
+      "src/yki/core/prefetch/runtime.py": "b4f11a6958de7a415a1404b49a1f3bb0d056131575554c29603812d224618019",
+      "src/yki/core/unit_quality.py": "bbed548e7c54833d53f220ce7debf5952e98f7bfcdcaeba0a12c1e4371eea077",
+      "src/yki/llm/thread_scope.py": "5eebcf4096bb96969e1f126c54899b202d2b06aa9c1977d983814e1034a7e69d"
+    },
+    "review_date": "2026-08-25",
+    "runtime": {
+      "content_policy_version": "learning-unit-v1",
+      "default_codex_reasoning_effort": "xhigh",
+      "default_text_model": "gpt-5.6-sol",
+      "output_token_defaults": {
+        "feedback": 1024,
+        "learning_unit": 12288,
+        "lemma_forms": 8192,
+        "lemma_type": 2048,
+        "retry_ceiling": 15360,
+        "topic_seeds": 6144
+      },
+      "packages": {
+        "openai": "3.3.1",
+        "openai-codex": "0.147.0",
+        "openai-codex-cli-bin": "0.147.0",
+        "pydantic": "2.13.4",
+        "pytest": "9.1.1",
+        "ruff": "0.16.4"
+      },
+      "python": "3.14.4"
+    },
+    "schema_resources": {
+      "yki.llm.schemas:FeedbackOutput": "57461015f130bdea21ce074d9beae2308446bf8f0501e1ece08ecf3840c9fafe",
+      "yki.llm.schemas:LearningUnitOutput": "512979b4093c8d8cf4d1ecf7b609cc4acf374535fc406650aa7a93198ad0270b",
+      "yki.llm.schemas:LemmaFormItem": "aafd9ac8896b70f67f89f30f14a6c3a053c9323d85633c198889e70de9e82108",
+      "yki.llm.schemas:LemmaFormsOutput": "0626e09700829e5f9f06ca666ad696ce101b17eac184a1f398fbd9e9b5c80581",
+      "yki.llm.schemas:LemmaTypeOutput": "69ed74986d49b24781adaf560b16ce86d5ae3e94eb62cb39131d314d70fe6ce0",
+      "yki.llm.schemas:TopicSeedsOutput": "46998ef6b63e6701a11d8e58d0858ed80c25e7c9fcd6f3feb4ed3e44dad2ba3e",
+      "yki.llm.schemas:UnitValidationOutput": "92bda329d26728fc4d3bbaebded73b1992019a8f5ede2a94cbfbb14b1acde688"
+    },
+    "shared_prompt_fragments": {
+      "yki.llm.prompts:COMMON_SYSTEM_PROMPT": "2ce75da633914531d71caadefc050250582870a37ce783cbd3f3aeb9bc126812",
+      "yki.llm.prompts:_REAL_LIFE_MODE_RULES": "507fd826050c3e5b127ee90b89824d5adf0e4fe1d31382c5c698f17578f834b6",
+      "yki.llm.prompts:_YKI_MODE_RULES": "564d528cf8e0b23e4779d20d8f083e5f55364031313fb5cdacbc6eefe2f0706a"
+    },
+    "surfaces": {
+      "codex_turn_envelope": {
+        "artifact_hashes": {
+          "yki.llm.codex_client:CODEX_THREAD_DEVELOPER_INSTRUCTIONS": "d159ba69f936e2da49f6494f39880e4b48d40b7a13574c96c16eee61c51b770e",
+          "yki.llm.codex_client:CodexLLMClient._build_turn_prompt": "b3e7e357aa0360c66e99712ba46050969f8f23ccdb44a7e9aa88a087434245e0"
+        },
+        "representative_render": {
+          "characters": 1431,
+          "sha256": "b34f09cf11c56f8e42d376e73fcc3f8923fe318be964d4147026cef243feda55"
+        },
+        "schema_hash": null,
+        "status": "production_adapter"
+      },
+      "learner_feedback": {
+        "artifact_hashes": {
+          "yki.llm.prompts:FEEDBACK_SYSTEM_PROMPT": "24c0857352c90350b52cf1e63fd2e17a2ab3e165a67df6ff75fef2a9d3277fcf",
+          "yki.llm.prompts:FEEDBACK_USER_PROMPT": "edcaf6ca8d16f1d8ae109ae07f1abc2318d7422a9e6a43bcc1ed7f84b042e634",
+          "yki.llm.prompts:build_feedback_user_prompt": "6bd4efb5f83aaf650f74d77c1a92a8adcb94c0d49747828af5060e94c1549020"
+        },
+        "representative_render": {
+          "characters": 1876,
+          "sha256": "bbc0ce5417f94dc3177876ccf0f6f855b081968d94b3e7c76f8a6238ce8d1262"
+        },
+        "schema_hash": "57461015f130bdea21ce074d9beae2308446bf8f0501e1ece08ecf3840c9fafe",
+        "status": "production"
+      },
+      "learning_unit_generation": {
+        "artifact_hashes": {
+          "yki.llm.prompts:GENERATE_UNIT_USER_PROMPT": "d0b6d11562f06ffddd738ad95a520136af27e6721e331d79e9ebe00400d3942d",
+          "yki.llm.prompts:LEARNING_UNIT_SYSTEM_PROMPT": "ff548de5e70149c0cd697754cce9538ff13d56a4baf2c32d24bc3ee4f0757f44",
+          "yki.llm.prompts:build_generate_unit_user_prompt": "6a1df8651d7d8b1f4298b226202441c6b635d6da27fdd26adae01e8e56d53798"
+        },
+        "representative_render": {
+          "characters": 3950,
+          "sha256": "c3b22609c2240f2e98333981d0f9391a792140181e09da9a3fa4b567f1d12398"
+        },
+        "schema_hash": "512979b4093c8d8cf4d1ecf7b609cc4acf374535fc406650aa7a93198ad0270b",
+        "status": "production"
+      },
+      "learning_unit_validation": {
+        "artifact_hashes": {
+          "yki.llm.prompts:UNIT_VALIDATION_SYSTEM_PROMPT": "50acd8c2d0b415f608a06a4b246702b75555ff0ce145454b4ecad98614563aa3",
+          "yki.llm.prompts:VALIDATE_UNIT_USER_PROMPT": "74b494bb8461255c19d04991432d5d96bfbe7b19bf3b55cde615a4f9d80a5d02",
+          "yki.llm.prompts:build_validate_unit_user_prompt": "0127373e2478daaf24f585bb6d9735946cb8c7ebd472afe0f59fb0773ed1bf42"
+        },
+        "representative_render": {
+          "characters": 3222,
+          "sha256": "5ad280a71868975a2b914767a8e1f5be18a6350fe32a5ad22be6cc6c77c6c62c"
+        },
+        "schema_hash": "92bda329d26728fc4d3bbaebded73b1992019a8f5ede2a94cbfbb14b1acde688",
+        "status": "production"
+      },
+      "lemma_forms_generation": {
+        "artifact_hashes": {
+          "yki.llm.prompts:LEMMA_FORMS_SYSTEM_PROMPT": "d9e690e25631d034e5fea5906a1bad5675eb7f2d9c32a0a0e1eb30f63dbac26b",
+          "yki.llm.prompts:LEMMA_FORMS_USER_PROMPT": "fa06d7f5bb983e876d3724629d343ec15bf47b4983a7327cf7f682aebc4c2c6d",
+          "yki.llm.prompts:build_lemma_forms_user_prompt": "0bf325a5a0d94376b57b4a02b384328ce268db03b62e8cd5ce5d01678d8e9ded"
+        },
+        "representative_render": {
+          "characters": 2145,
+          "sha256": "5f72a298c9516cb1873bf1f904e3698a040a3634668c656fa282a4c38018f960"
+        },
+        "schema_hash": "0626e09700829e5f9f06ca666ad696ce101b17eac184a1f398fbd9e9b5c80581",
+        "status": "production"
+      },
+      "lemma_forms_regeneration_diagnostic": {
+        "artifact_hashes": {
+          "yki.llm.prompts:LEMMA_FORMS_REGENERATION_PROMPT_SUFFIX": "e239fa3b3f5dd2b5a7f50948be669d40835afb2172c1417d0b30ed36a525e7ac",
+          "yki.llm.prompts:LEMMA_FORMS_SYSTEM_PROMPT": "d9e690e25631d034e5fea5906a1bad5675eb7f2d9c32a0a0e1eb30f63dbac26b",
+          "yki.llm.prompts:build_lemma_forms_regeneration_user_prompt": "4ecef8aee916d5a84be4f3e5ee78081005adb4dce0c9967cda568a03f378e945"
+        },
+        "representative_render": {
+          "characters": 3159,
+          "sha256": "117a689e54975f3db1cf31e1b096e352dddd4889e9e52e7caf7f6d436f551185"
+        },
+        "schema_hash": "0626e09700829e5f9f06ca666ad696ce101b17eac184a1f398fbd9e9b5c80581",
+        "status": "diagnostic_only"
+      },
+      "lemma_forms_validation": {
+        "artifact_hashes": {
+          "yki.llm.prompts:LEMMA_FORMS_SYSTEM_PROMPT": "d9e690e25631d034e5fea5906a1bad5675eb7f2d9c32a0a0e1eb30f63dbac26b",
+          "yki.llm.prompts:LEMMA_FORMS_VALIDATE_USER_PROMPT": "9a9fc0e471552216465fc6ea308be47358dd568af570dda31ca1a6a19556ef54",
+          "yki.llm.prompts:build_lemma_forms_validate_user_prompt": "ad69e52211d6d8e838f835d9b73a05d9b138947ebcb551465d3f9517aaf5cc2a"
+        },
+        "representative_render": {
+          "characters": 1920,
+          "sha256": "5771c1453c455ace928721fc939eaf78c0fccb56029e9719998123e2b34a16a9"
+        },
+        "schema_hash": "0626e09700829e5f9f06ca666ad696ce101b17eac184a1f398fbd9e9b5c80581",
+        "status": "production"
+      },
+      "lemma_type_resolution": {
+        "artifact_hashes": {
+          "yki.llm.prompts:LEMMA_TYPE_SYSTEM_PROMPT": "cbc929938d2e676405198a67e761f1601dae9e6b892556077f8ad35c141c2a8b",
+          "yki.llm.prompts:LEMMA_TYPE_USER_PROMPT": "19731edd3f1de97804b8c1c9b1ec1fdda65de4d5cdc0cbd6e91e9db4f07c043c",
+          "yki.llm.prompts:build_lemma_type_user_prompt": "30945f1a70d8eab7c93289f1a834930cb483b0c1891266824ddd9e0e04776f59"
+        },
+        "representative_render": {
+          "characters": 1334,
+          "sha256": "4e3936f47994c6a541c16a25c6cc9d4e7ce1f9959e253fd0c17cf8573eb2bf19"
+        },
+        "schema_hash": "69ed74986d49b24781adaf560b16ce86d5ae3e94eb62cb39131d314d70fe6ce0",
+        "status": "production"
+      },
+      "openai_tts_instructions": {
+        "artifact_hashes": {
+          "yki.audio.tts:TTS_INSTRUCTIONS": "e157067df49e7c9bf14adc6cb9e1f41700b9241ada0299d4f8cf7975d8c8d639"
+        },
+        "representative_render": null,
+        "schema_hash": null,
+        "status": "production_non_codex"
+      },
+      "topic_seed_generation": {
+        "artifact_hashes": {
+          "yki.llm.prompts:TOPIC_SEEDS_SYSTEM_PROMPT": "bca73dc1c6a487449fa09fd2e13ec04f6deb69e46398c61f92d1725c8ca38de5",
+          "yki.llm.prompts:TOPIC_SEEDS_USER_PROMPT": "71ae29ac7952503b2a297cfa54dee679bfca5d6e65a83a3c48cfccdd58f83ac0",
+          "yki.llm.prompts:build_topic_seeds_user_prompt": "35688c9d8a957dbf3804db81ecc7e982e1f37be3c30199880de0623232aba387"
+        },
+        "representative_render": {
+          "characters": 2688,
+          "sha256": "5615bfebb378af7c903d663eaf86b60b5f3cfb66151ec45ba8bd2eb8daa85986"
+        },
+        "schema_hash": "46998ef6b63e6701a11d8e58d0858ed80c25e7c9fcd6f3feb4ed3e44dad2ba3e",
+        "status": "production"
+      },
+      "topic_seed_validation_diagnostic": {
+        "artifact_hashes": {
+          "yki.llm.prompts:TOPIC_SEEDS_SYSTEM_PROMPT": "bca73dc1c6a487449fa09fd2e13ec04f6deb69e46398c61f92d1725c8ca38de5",
+          "yki.llm.prompts:TOPIC_SEEDS_VALIDATE_USER_PROMPT": "f4970ad913616f3f1ac7bb2331e4258b764db6ef7908e309488e2e661cf5daf4",
+          "yki.llm.prompts:build_topic_seeds_validate_user_prompt": "0b166b09987d04591c5a447f99b6caec9868faea78476c69461f615b8ca1abd9"
+        },
+        "representative_render": {
+          "characters": 2785,
+          "sha256": "ce312b6ab9ac9afbcd77975170071eedff28d41c650f14e797120e9a6961adf8"
+        },
+        "schema_hash": "46998ef6b63e6701a11d8e58d0858ed80c25e7c9fcd6f3feb4ed3e44dad2ba3e",
+        "status": "diagnostic_only"
+      }
+    }
+  },
+  "provider_calls": 0,
+  "source_revision": "c88840e3632b96304fadb2104f90846deea5a0b0"
+}

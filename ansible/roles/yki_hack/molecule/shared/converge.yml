@@ -1,0 +1,137 @@
+---
+- name: Converge
+  hosts: all
+  vars_files:
+    - vars/common.yml
+  tasks:
+    - name: Load project dotenv lines for the real service
+      ansible.builtin.set_fact:
+        _yki_hack_molecule_dotenv_lines: >-
+          {{ lookup('ansible.builtin.file', yki_hack_molecule_project_src ~ '/.env').splitlines() }}
+      no_log: true
+
+    - name: Initialize Molecule role environment from dotenv
+      ansible.builtin.set_fact:
+        yki_hack_molecule_environment: {}
+      no_log: true
+
+    - name: Parse active YKI settings for the real service
+      ansible.builtin.set_fact:
+        yki_hack_molecule_environment: >-
+          {{
+            yki_hack_molecule_environment
+            | combine({item.split('=', 1)[0]: item.split('=', 1)[1]})
+          }}
+      loop: "{{ _yki_hack_molecule_dotenv_lines }}"
+      when:
+        - item | trim | length > 0
+        - not item.lstrip().startswith('#')
+        - "'=' in item"
+        - item.split('=', 1)[0].startswith('YKI_')
+      no_log: true
+
+    - name: Inspect first-converge marker
+      ansible.builtin.stat:
+        path: "{{ yki_hack_molecule_install_dir }}/.molecule-data-enabled"
+      register: _yki_hack_molecule_first_converge_marker
+
+    - name: Seed first-converge state
+      when:
+        - not ansible_check_mode
+        - not _yki_hack_molecule_first_converge_marker.stat.exists
+      block:
+        - name: Create application directory before role
+          ansible.builtin.file:
+            path: "{{ yki_hack_molecule_install_dir }}/app"
+            state: directory
+            owner: root
+            group: root
+            mode: "0750"
+
+        - name: Create stale application file for rsync delete coverage
+          ansible.builtin.copy:
+            content: stale
+            dest: "{{ yki_hack_molecule_install_dir }}/app/stale.txt"
+            owner: root
+            group: root
+            mode: "0644"
+
+    - name: Apply role with default data synchronization setting
+      ansible.builtin.include_role:
+        name: "{{ yki_hack_molecule_role_dir }}"
+      vars:
+        yki_hack_install_dir: "{{ yki_hack_molecule_install_dir }}"
+        yki_hack_project_src: "{{ yki_hack_molecule_project_src }}"
+        yki_hack_data_src: "{{ yki_hack_molecule_data_src }}"
+        yki_hack_environment: "{{ yki_hack_molecule_environment }}"
+        yki_hack_google_service_account_key_src: "{{ yki_hack_molecule_google_key_src }}"
+        yki_hack_codex_credentials_dir: "{{ yki_hack_molecule_codex_credentials_dir }}"
+
+    - name: Inspect optional data after default role application
+      ansible.builtin.stat:
+        path: "{{ yki_hack_molecule_install_dir }}/data/seed.txt"
+      register: _yki_hack_molecule_default_data_stat
+      when:
+        - not ansible_check_mode
+        - not _yki_hack_molecule_first_converge_marker.stat.exists
+
+    - name: Assert data synchronization defaults to disabled
+      ansible.builtin.assert:
+        that:
+          - not _yki_hack_molecule_default_data_stat.stat.exists
+        fail_msg: Default role application unexpectedly synchronized data.
+        quiet: true
+      when:
+        - not ansible_check_mode
+        - not _yki_hack_molecule_first_converge_marker.stat.exists
+
+    - name: Apply role with data synchronization enabled
+      ansible.builtin.include_role:
+        name: "{{ yki_hack_molecule_role_dir }}"
+      vars:
+        yki_hack_install_dir: "{{ yki_hack_molecule_install_dir }}"
+        yki_hack_project_src: "{{ yki_hack_molecule_project_src }}"
+        yki_hack_sync_data: true
+        yki_hack_data_sync_delete: false
+        yki_hack_data_src: "{{ yki_hack_molecule_data_src }}"
+        yki_hack_environment: "{{ yki_hack_molecule_environment }}"
+        yki_hack_google_service_account_key_src: "{{ yki_hack_molecule_google_key_src }}"
+        yki_hack_codex_credentials_dir: "{{ yki_hack_molecule_codex_credentials_dir }}"
+
+    - name: Persist data-enabled test marker
+      ansible.builtin.copy:
+        content: enabled
+        dest: "{{ yki_hack_molecule_install_dir }}/.molecule-data-enabled"
+        owner: root
+        group: root
+        mode: "0600"
+      when: not ansible_check_mode
+
+    - name: Inspect installation root after clean check-mode application
+      ansible.builtin.stat:
+        path: "{{ yki_hack_molecule_install_dir }}"
+      register: _yki_hack_molecule_check_install_dir
+      when: ansible_check_mode
+
+    - name: Inspect systemd unit after clean check-mode application
+      ansible.builtin.stat:
+        path: /etc/systemd/system/podman-yki-hack.service
+      register: _yki_hack_molecule_check_systemd_unit
+      when: ansible_check_mode
+
+    - name: Assert clean check-mode application did not change the host
+      ansible.builtin.assert:
+        that:
+          - not _yki_hack_molecule_check_install_dir.stat.exists
+          - not _yki_hack_molecule_check_systemd_unit.stat.exists
+        fail_msg: Check mode unexpectedly changed the clean managed host.
+        quiet: true
+      when: ansible_check_mode
+
+    - name: Assert clean check-mode application planned the systemd unit
+      ansible.builtin.assert:
+        that:
+          - _yki_hack_systemd_unit_template is changed
+        fail_msg: Check mode did not report the planned systemd unit.
+        quiet: true
+      when: ansible_check_mode

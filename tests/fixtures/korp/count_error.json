@@ -1,0 +1,6 @@
+{
+  "ERROR": {
+    "type": "CQPError",
+    "value": "Unsupported positional attribute"
+  }
+}

@@ -1,0 +1,58 @@
+---
+# SPDX-License-Identifier: Apache-2.0
+
+- name: yki-hack | install | inspect APT check-mode support
+  ansible.builtin.command:
+    argv:
+      - "{{ ansible_facts.python.executable }}"
+      - -c
+      - import apt
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  register: _yki_hack_python_apt_check
+  when: ansible_check_mode
+
+- name: yki-hack | install | install packages
+  ansible.builtin.apt:
+    name:
+      - podman
+      - buildah
+      - catatonit
+      - runc
+      - uidmap
+      - slirp4netns
+      - nftables
+      - rsync
+    update_cache: true
+    install_recommends: false
+  when:
+    - >-
+      not ansible_check_mode or
+      (_yki_hack_python_apt_check.rc | default(1) == 0)
+
+- name: yki-hack | install | create directories
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "{{ item.mode }}"
+  loop:
+    - { path: "{{ yki_hack_install_dir }}", mode: "0750" }
+    - { path: "{{ _yki_hack_app_dir }}", mode: "0750" }
+    - { path: "{{ _yki_hack_app_dir }}/data", mode: "0750" }
+    - { path: "{{ _yki_hack_data_dir }}", mode: "0750" }
+    - { path: "{{ _yki_hack_runtime_dir }}", mode: "0750" }
+    - { path: "{{ _yki_hack_secrets_dir }}", mode: "0700" }
+  loop_control:
+    label: "{{ item.path }}"
+
+- name: yki-hack | install | create optional Codex home
+  ansible.builtin.file:
+    path: "{{ _yki_hack_codex_home_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+  when: _yki_hack_codex_home_enabled | bool

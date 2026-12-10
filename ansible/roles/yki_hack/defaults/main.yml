@@ -1,0 +1,66 @@
+---
+# SPDX-License-Identifier: Apache-2.0
+
+# -- General ------------------------------------------------------------------
+
+yki_hack_enabled: true
+yki_hack_install_dir: /opt/yki-hack
+yki_hack_project_src: "{{ role_path }}/../../.."
+
+# -- Synchronization ----------------------------------------------------------
+
+yki_hack_sync_delete: true
+yki_hack_sync_data: false
+yki_hack_data_sync_delete: true
+yki_hack_data_src: "{{ yki_hack_project_src }}/data"
+yki_hack_data_rsync_opts:
+  - --omit-dir-times
+  - --chmod=D750,F640
+yki_hack_sync_excludes:
+  - .git/
+  - .venv/
+  - .env
+  - ansible/
+  - data/
+  - htmlcov/
+  - doc/history/
+  - temp/
+  - tests/
+  - .coverage
+  - .pytest_cache/
+  - .ruff_cache/
+  - __pycache__/
+  - "*.egg-info/"
+  - "*.pyc"
+
+# -- Runtime image ------------------------------------------------------------
+
+yki_hack_python_image: docker.io/library/python
+yki_hack_python_image_tag: 3.13-slim-bookworm
+yki_hack_runtime_image: localhost/yki-hack
+yki_hack_force_rebuild: false
+
+# Empty means use the image CMD (`python -m yki`).
+yki_hack_container_command: []
+
+# -- Environment and credentials ---------------------------------------------
+
+yki_hack_environment: {}
+yki_hack_required_environment:
+  - YKI_TELEGRAM_TOKEN
+  - YKI_OPENAI_API_KEY
+yki_hack_google_service_account_key_src: ""
+# Optional existing Codex home on the managed host. A non-empty value makes the
+# role copy its auth.json into a private writable Codex home and mount that home
+# in the container. Empty leaves the Codex home unmanaged and unmounted.
+yki_hack_codex_credentials_dir: ""
+
+# -- Container options --------------------------------------------------------
+
+yki_hack_read_only_rootfs: true
+yki_hack_selinux_relabel: false
+yki_hack_apparmor_profile: unconfined
+yki_hack_log_driver: passthrough
+yki_hack_extra_volumes: []
+yki_hack_extra_args: []
+yki_hack_restart_sec: 10

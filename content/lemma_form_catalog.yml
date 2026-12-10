@@ -1,0 +1,5898 @@
+version: 3
+catalog_id: cefr_yki_lemma_form_catalog
+purpose: Source-backed progressive Finnish form catalog. Each active slot has a review policy, finite
+  variant identity and explicit applicability semantics.
+review_status:
+  linguistic_pre_review: completed_2026-08-25
+  finnish_reviewer: pending
+  gold_fixtures: pending_human_review
+source_basis:
+- Kotus and VISK describe Finnish morphology and register distinctions.
+- Opetushallitus YKI materials and the CEFR Companion Volume inform the practical curriculum context;
+  exact slot levels remain local curriculum policy.
+- Every active slot inherits sources and rationale through one validated slot_review_policy.
+source_registry:
+  kotus_inflection_types:
+    authority: Kotimaisten kielten keskus / Kielitoimiston ohjepankki
+    title: Taivutustyyppejä
+    url: https://kielitoimistonohjepankki.fi/ohje/taivutustyyppeja/
+    accessed: '2026-08-25'
+  kotus_gradation:
+    authority: Kotimaisten kielten keskus / Kielitoimiston ohjepankki
+    title: 'Taivutustyyppejä: vierassanat (astevaihtelu)'
+    url: https://kielitoimistonohjepankki.fi/ohje/taivutustyyppeja-vierassanat-gallupeja-bloggaan-astevaihtelu/
+    accessed: '2026-08-25'
+  kotus_perfect_pluperfect:
+    authority: Kotimaisten kielten keskus / Kielitoimiston ohjepankki
+    title: 'Aikamuotoja: perfekti ja pluskvamperfekti'
+    url: https://kielitoimistonohjepankki.fi/ohje/aikamuotoja-perfekti-ja-pluskvamperfekti-kuulopuhe-referointi-paattely/
+    accessed: '2026-08-25'
+  kotus_passive:
+    authority: Kotimaisten kielten keskus / Kielitoimiston ohjepankki
+    title: 'Passiivi: aloitetaan tästä'
+    url: https://kielitoimistonohjepankki.fi/ohje/passiivi-aloitetaan-tasta/
+    accessed: '2026-08-25'
+  kotus_spoken_first_plural:
+    authority: Kotimaisten kielten keskus / Kielitoimiston ohjepankki
+    title: 'Passiivi: me mennään, nyt lähdetään!'
+    url: https://kielitoimistonohjepankki.fi/ohje/passiivi-me-mennaan-nyt-lahdetaan/
+    accessed: '2026-08-25'
+  visk_case_system:
+    authority: Iso suomen kielioppi / Kotimaisten kielten keskus
+    title: Nominit and case inflection
+    url: https://kaino.kotus.fi/visk/sisallys.php?p=81
+    accessed: '2026-08-25'
+  visk_infinitives:
+    authority: Iso suomen kielioppi / Kotimaisten kielten keskus
+    title: Infinitiivit
+    url: https://kaino.kotus.fi/visk/sisallys.php?p=120
+    accessed: '2026-08-25'
+  visk_participles:
+    authority: Iso suomen kielioppi / Kotimaisten kielten keskus
+    title: Partisiipit
+    url: https://kaino.kotus.fi/visk/sisallys.php?p=122
+    accessed: '2026-08-25'
+  visk_minen_derivation:
+    authority: Iso suomen kielioppi / Kotimaisten kielten keskus
+    title: Teonnimet and -minen derivation
+    url: https://kaino.kotus.fi/visk/sisallys.php?p=223
+    accessed: '2026-08-25'
+  termipankki_comitative:
+    authority: Tieteen termipankki (VISK-backed terminology)
+    title: 'Kielitiede: komitatiivi'
+    url: https://tieteentermipankki.fi/wiki/Kielitiede:komitatiivi
+    accessed: '2026-08-25'
+  kotus_adjective_comparison:
+    authority: Kotimaisten kielten keskus / Kielitoimiston ohjepankki
+    title: Adjektiivien vertailumuotoja
+    url: https://kielitoimistonohjepankki.fi/ohje/adjektiivien-vertailumuotoja-suuritoisempi-ja-suurempitoinen/
+    accessed: '2026-08-25'
+  oph_yki:
+    authority: Opetushallitus
+    title: Yleiset kielitutkinnot (YKI)
+    url: https://www.oph.fi/fi/koulutus-ja-tutkinnot/kieli-ja-kaantajatutkinnot/yleiset-kielitutkinnot-yki
+    accessed: '2026-08-25'
+  oph_yki_basis:
+    authority: Opetushallitus
+    title: Yleisten kielitutkintojen perusteet 2011
+    url: https://www.oph.fi/sites/default/files/documents/yleisten-kielitutkintojen-perusteet-2011.pdf
+    accessed: '2026-08-25'
+  cefr_companion_2020:
+    authority: Council of Europe
+    title: CEFR Companion Volume 2020
+    url: https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/16809ea0d4
+    accessed: '2026-08-25'
+slot_review_policies:
+  nominal_core_cases:
+    rationale: Nominative, genitive and partitive are retained as high-utility form targets; level placement
+      is a local curriculum decision, not an official CEFR grammar list.
+    source_ids:
+    - visk_case_system
+    - oph_yki_basis
+    - cefr_companion_2020
+  nominal_local_cases:
+    rationale: The six productive local cases support common location, direction, possession and service
+      situations across practical contexts.
+    source_ids:
+    - visk_case_system
+    - oph_yki_basis
+  nominal_secondary_cases:
+    rationale: Essive and translative are retained after the core/local spine and should be embedded in
+      a construction that licenses their meaning.
+    source_ids:
+    - visk_case_system
+    - cefr_companion_2020
+  nominal_rare_cases:
+    rationale: Abessive is retained as a marked later-stage target; honest lexeme-specific non-applicability
+      is permitted.
+    source_ids:
+    - visk_case_system
+    - oph_yki_basis
+  comparison:
+    rationale: Productive comparative and superlative forms are retained only for lexemes whose resolved
+      sense supports comparison.
+    source_ids:
+    - kotus_adjective_comparison
+    - cefr_companion_2020
+  verb_infinitive_core:
+    rationale: The A-infinitive is the dictionary-form anchor and a common complement form.
+    source_ids:
+    - visk_infinitives
+    - oph_yki_basis
+  verb_present:
+    rationale: Active present affirmative and negative person forms are core everyday finite morphology;
+      analytic negatives name both token roles.
+    source_ids:
+    - kotus_inflection_types
+    - oph_yki_basis
+  verb_past:
+    rationale: Active simple-past affirmative and negative person forms support ordinary narration; analytic
+      negatives name both token roles.
+    source_ids:
+    - kotus_perfect_pluperfect
+    - oph_yki_basis
+  verb_compound_tense:
+    rationale: Active perfect precedes active pluperfect and conditional perfect; every analytic surface
+      specifies auxiliary, negative-verb and participle roles where applicable.
+    source_ids:
+    - kotus_perfect_pluperfect
+    - oph_yki_basis
+  verb_imperative:
+    rationale: Second-person imperatives support common instructions and transactions; marked third-person
+      imperatives remain later recognition-focused targets.
+    source_ids:
+    - kotus_inflection_types
+    - oph_yki_basis
+  verb_conditional:
+    rationale: Present conditional supports requests and hypothetical language; passive conditional is
+      later than active person forms.
+    source_ids:
+    - kotus_inflection_types
+    - kotus_passive
+    - oph_yki_basis
+  verb_passive:
+    rationale: Canonical impersonal passive forms remain standard targets; colloquial first-plural use
+      requires a separate explicit spoken variant and is not inferred from mode.
+    source_ids:
+    - kotus_passive
+    - kotus_spoken_first_plural
+    - oph_yki_basis
+  verb_ma_infinitive:
+    rationale: Productive MA-infinitive local-case constructions are retained only where the governing
+      construction licenses them.
+    source_ids:
+    - visk_infinitives
+    - oph_yki_basis
+  verb_participle:
+    rationale: Standalone participles are later recognition-focused targets; participles used inside compound
+      tenses are represented as analytic components instead.
+    source_ids:
+    - visk_participles
+    - oph_yki_basis
+  verb_rare_nonfinite:
+    rationale: Marked E-infinitive and other non-finite constructions are restricted to later recognition-focused
+      curriculum targets and may be lexeme-specifically non-applicable.
+    source_ids:
+    - visk_infinitives
+    - oph_yki_basis
+  invariant_base:
+    rationale: An invariant lexeme has one canonical base realization; no inflectional slots are fabricated.
+    source_ids:
+    - kotus_inflection_types
+    - oph_yki_basis
+removed_v2_slots:
+- identity: noun_countable:com_pl
+  reason: 'Removed from the active A1-B2 projection: the comitative requires possessor specification and
+    both comitative/instructive need construction-specific treatment rather than a bare paradigm cell.'
+  source_ids:
+  - visk_case_system
+  - termipankki_comitative
+- identity: noun_countable:ins_pl
+  reason: 'Removed from the active A1-B2 projection: the comitative requires possessor specification and
+    both comitative/instructive need construction-specific treatment rather than a bare paradigm cell.'
+  source_ids:
+  - visk_case_system
+  - termipankki_comitative
+- identity: noun_plural_only:com_pl
+  reason: 'Removed from the active A1-B2 projection: the comitative requires possessor specification and
+    both comitative/instructive need construction-specific treatment rather than a bare paradigm cell.'
+  source_ids:
+  - visk_case_system
+  - termipankki_comitative
+- identity: noun_plural_only:ins_pl
+  reason: 'Removed from the active A1-B2 projection: the comitative requires possessor specification and
+    both comitative/instructive need construction-specific treatment rather than a bare paradigm cell.'
+  source_ids:
+  - visk_case_system
+  - termipankki_comitative
+- identity: verb_full:inf4_minen
+  reason: 'Removed from inflection: modern VISK treats the productive -minen form as a deverbal action
+    noun, while the active infinitive inventory uses A-, E- and MA-infinitives.'
+  source_ids:
+  - visk_infinitives
+  - visk_minen_derivation
+- identity: verb_full:inf1_long_tra_poss
+  reason: 'Removed as an underspecified target: the construction requires an explicit possessor/person
+    feature and is not retained until a construction-specific reviewed slot is approved.'
+  source_ids:
+  - visk_infinitives
+- identity: pronoun_nominal:com_pl
+  reason: 'Removed from the active A1-B2 projection: the comitative requires possessor specification and
+    both comitative/instructive need construction-specific treatment rather than a bare paradigm cell.'
+  source_ids:
+  - visk_case_system
+  - termipankki_comitative
+- identity: pronoun_nominal:ins_pl
+  reason: 'Removed from the active A1-B2 projection: the comitative requires possessor specification and
+    both comitative/instructive need construction-specific treatment rather than a bare paradigm cell.'
+  source_ids:
+  - visk_case_system
+  - termipankki_comitative
+design_assumptions:
+  projections_are_cumulative: true
+  choose_most_specific_lemma_type: true
+  slot_applicability_is_explicit: true
+  analytic_component_roles_are_required: true
+  canonical_standard_available_in_all_modes: true
+  variants_are_finite_and_explicit: true
+  frequency_ranks_only_within_curated_stage: true
+  cefr_slot_placement_is_local_curriculum_policy: true
+  excluded_for_now:
+  - possessive_suffix_paradigms_on_nominals
+  - enclitic_particle_variants
+  - unreviewed_colloquial_or_regional_variants
+  - derivational_paradigms
+  - multiword_proper_names
+  - standalone_negative_verb_paradigm_as_a_separate_lemma_type
+selection_rules:
+- Resolve the topic-relevant lexical sense before selecting a pedagogical lemma type; CEFR or mode must
+  not substitute for lexical analysis.
+- For common nouns, classify productive singular/plural behavior from sense-level evidence. Do not default
+  an unresolved count/mass boundary to noun_countable.
+- If a lemma or sense is defective, singular-only, plural-only, non-comparable, invariant, or a proper
+  name, report that property explicitly instead of fabricating a larger paradigm.
+- For personal pronouns, stay inside the inherent person and number of the lemma; do not cross-generate
+  other persons.
+- For analytic forms, generate the complete ordered surface and one component for every catalog role.
+- Assess consonant gradation over the full lexeme paradigm and record an explicit strong/weak pair when
+  present; absence from the projected teaching subset is not evidence of global absence.
+- Return one applicability result for every requested slot. not_applicable and defective are linguistic
+  terminal states; generation_error is operational and must not masquerade as omission.
+- Canonical standard variants remain available in both modes. A spoken realization is a separate sourced
+  variant and is never inferred merely from real_life mode.
+lemma_type_definitions:
+  noun_countable:
+    family: nominal
+    description: Common noun whose resolved topic sense has evidence for productive singular and plural
+      reference. This is a sense-level curriculum projection, not a spelling-level lexical class.
+    form_key_fields:
+    - case
+    - number
+    korp_pos: N
+    publishable: true
+    number_behavior: productive_singular_and_plural
+    gradation_policy: assess_full_paradigm
+    source_ids:
+    - kotus_inflection_types
+    - visk_case_system
+  noun_mass:
+    family: nominal
+    description: Common noun whose resolved topic sense is singular-dominant or substance/quantity-like
+      and whose plural is marked, marginal, or belongs to another sense. This is a sense-level curriculum
+      projection.
+    form_key_fields:
+    - case
+    - number
+    korp_pos: N
+    publishable: true
+    number_behavior: singular_dominant
+    gradation_policy: assess_full_paradigm
+    source_ids:
+    - kotus_inflection_types
+    - visk_case_system
+  noun_plural_only:
+    family: nominal
+    description: Pluralia tantum noun; singular forms are not teaching targets.
+    form_key_fields:
+    - case
+    - number
+    korp_pos: N
+    publishable: true
+    number_behavior: plural_only
+    gradation_policy: assess_full_paradigm
+    source_ids:
+    - kotus_inflection_types
+    - visk_case_system
+  proper_noun:
+    family: nominal
+    description: Single-token proper-name classification retained for fail-closed detection; proper names
+      are not publishable in the shared learning inventory.
+    form_key_fields:
+    - case
+    - number
+    korp_pos: N
+    publishable: false
+    number_behavior: singular_dominant
+    gradation_policy: assess_full_paradigm
+    source_ids:
+    - kotus_inflection_types
+    - visk_case_system
+  adjective_non_comparable:
+    family: nominal
+    description: Adjective that inflects for case/number but is not taught through comparison degrees.
+    form_key_fields:
+    - degree
+    - case
+    - number
+    korp_pos: A
+    publishable: true
+    number_behavior: not_applicable
+    gradation_policy: assess_full_paradigm
+    source_ids:
+    - kotus_inflection_types
+    - visk_case_system
+  adjective_comparable:
+    family: nominal
+    description: Adjective with case/number inflection and a limited comparison-degree spine.
+    form_key_fields:
+    - degree
+    - case
+    - number
+    korp_pos: A
+    publishable: true
+    number_behavior: not_applicable
+    gradation_policy: assess_full_paradigm
+    source_ids:
+    - kotus_inflection_types
+    - kotus_adjective_comparison
+  verb_full:
+    family: verbal
+    description: Full verb paradigm subset for teaching prompts, including analytic forms when pedagogically
+      required.
+    form_key_fields:
+    - verb_form
+    - mood
+    - tense
+    - voice
+    - polarity
+    - person
+    - number
+    - case
+    - variant
+    korp_pos: V
+    publishable: true
+    number_behavior: not_applicable
+    gradation_policy: assess_full_paradigm
+    source_ids:
+    - kotus_inflection_types
+    - kotus_gradation
+    - kotus_perfect_pluperfect
+    - kotus_passive
+    - visk_infinitives
+    - visk_participles
+  pronoun_nominal:
+    family: pronominal
+    description: Demonstrative, interrogative, relative, indefinite, or quantifier pronoun with a nominal
+      case-number spine.
+    form_key_fields:
+    - case
+    - number
+    korp_pos: Pron
+    publishable: true
+    number_behavior: not_applicable
+    gradation_policy: assess_full_paradigm
+    source_ids:
+    - kotus_inflection_types
+    - visk_case_system
+  pronoun_personal:
+    family: pronominal
+    description: Personal pronoun; case paradigm only, without cross-person expansion.
+    form_key_fields:
+    - case
+    korp_pos: Pron
+    publishable: true
+    number_behavior: not_applicable
+    gradation_policy: assess_full_paradigm
+    source_ids:
+    - kotus_inflection_types
+    - visk_case_system
+  numeral_cardinal:
+    family: numeral
+    description: Cardinal numeral taught through its core case paradigm only.
+    form_key_fields:
+    - case
+    - number
+    korp_pos: Num
+    publishable: true
+    number_behavior: not_applicable
+    gradation_policy: assess_full_paradigm
+    source_ids:
+    - kotus_inflection_types
+    - visk_case_system
+  numeral_ordinal:
+    family: numeral
+    description: Ordinal numeral; behaves like a non-comparable adjective in this catalog.
+    form_key_fields:
+    - degree
+    - case
+    - number
+    korp_pos: A
+    publishable: true
+    number_behavior: not_applicable
+    gradation_policy: assess_full_paradigm
+    source_ids:
+    - kotus_inflection_types
+    - visk_case_system
+  adverb_comparable:
+    family: adverbial
+    description: Adverb that has comparison degrees.
+    form_key_fields:
+    - degree
+    korp_pos: Adv
+    publishable: true
+    number_behavior: not_applicable
+    gradation_policy: assess_full_paradigm
+    source_ids:
+    - kotus_inflection_types
+    - kotus_adjective_comparison
+  invariant:
+    family: invariant
+    description: Invariant lexical item such as many adverbs, particles, interjections, prepositions,
+      or postpositions.
+    form_key_fields:
+    - slot
+    korp_pos: null
+    publishable: true
+    number_behavior: not_applicable
+    gradation_policy: not_applicable
+    source_ids:
+    - kotus_inflection_types
+    - visk_case_system
+lemma_forms:
+  noun_countable:
+  - id: nom_sg
+    morph:
+      case: nominative
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 1
+    anchor_candidate: true
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: &id001
+      - yki
+      - real_life
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: nom_pl
+    morph:
+      case: nominative
+      number: plural
+    min_cefr: A1
+    stage: core
+    catalog_order: 2
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: par_sg
+    morph:
+      case: partitive
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 3
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: gen_sg
+    morph:
+      case: genitive
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 4
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: ine_sg
+    morph:
+      case: inessive
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 5
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ela_sg
+    morph:
+      case: elative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 6
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ill_sg
+    morph:
+      case: illative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 7
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ade_sg
+    morph:
+      case: adessive
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 8
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: abl_sg
+    morph:
+      case: ablative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 9
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: all_sg
+    morph:
+      case: allative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 10
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: par_pl
+    morph:
+      case: partitive
+      number: plural
+    min_cefr: A2
+    stage: common
+    catalog_order: 11
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: gen_pl
+    morph:
+      case: genitive
+      number: plural
+    min_cefr: A2
+    stage: common
+    catalog_order: 12
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: ine_pl
+    morph:
+      case: inessive
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 13
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ela_pl
+    morph:
+      case: elative
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 14
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ill_pl
+    morph:
+      case: illative
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 15
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ade_pl
+    morph:
+      case: adessive
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 16
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: abl_pl
+    morph:
+      case: ablative
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 17
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: all_pl
+    morph:
+      case: allative
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 18
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ess_sg
+    morph:
+      case: essive
+      number: singular
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 19
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: ess_pl
+    morph:
+      case: essive
+      number: plural
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 20
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: tra_sg
+    morph:
+      case: translative
+      number: singular
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 21
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: tra_pl
+    morph:
+      case: translative
+      number: plural
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 22
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: abe_sg
+    morph:
+      case: abessive
+      number: singular
+    min_cefr: B2
+    stage: rare
+    catalog_order: 23
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_rare_cases
+    allow_rare_but_valid: true
+  noun_mass:
+  - id: nom_sg
+    morph:
+      case: nominative
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 1
+    anchor_candidate: true
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: par_sg
+    morph:
+      case: partitive
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 2
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: gen_sg
+    morph:
+      case: genitive
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 3
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: ine_sg
+    morph:
+      case: inessive
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 4
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ela_sg
+    morph:
+      case: elative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 5
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ill_sg
+    morph:
+      case: illative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 6
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ade_sg
+    morph:
+      case: adessive
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 7
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: abl_sg
+    morph:
+      case: ablative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 8
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: all_sg
+    morph:
+      case: allative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 9
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ess_sg
+    morph:
+      case: essive
+      number: singular
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 10
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: tra_sg
+    morph:
+      case: translative
+      number: singular
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 11
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: abe_sg
+    morph:
+      case: abessive
+      number: singular
+    min_cefr: B2
+    stage: rare
+    catalog_order: 12
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_rare_cases
+    allow_rare_but_valid: true
+  noun_plural_only:
+  - id: nom_pl
+    morph:
+      case: nominative
+      number: plural
+    min_cefr: A1
+    stage: core
+    catalog_order: 1
+    anchor_candidate: true
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: par_pl
+    morph:
+      case: partitive
+      number: plural
+    min_cefr: A1
+    stage: common
+    catalog_order: 2
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: gen_pl
+    morph:
+      case: genitive
+      number: plural
+    min_cefr: A1
+    stage: common
+    catalog_order: 3
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: ine_pl
+    morph:
+      case: inessive
+      number: plural
+    min_cefr: A1
+    stage: secondary
+    catalog_order: 4
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ela_pl
+    morph:
+      case: elative
+      number: plural
+    min_cefr: A1
+    stage: secondary
+    catalog_order: 5
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ill_pl
+    morph:
+      case: illative
+      number: plural
+    min_cefr: A1
+    stage: secondary
+    catalog_order: 6
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ade_pl
+    morph:
+      case: adessive
+      number: plural
+    min_cefr: A1
+    stage: secondary
+    catalog_order: 7
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: abl_pl
+    morph:
+      case: ablative
+      number: plural
+    min_cefr: A1
+    stage: secondary
+    catalog_order: 8
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: all_pl
+    morph:
+      case: allative
+      number: plural
+    min_cefr: A1
+    stage: secondary
+    catalog_order: 9
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ess_pl
+    morph:
+      case: essive
+      number: plural
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 10
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: tra_pl
+    morph:
+      case: translative
+      number: plural
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 11
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  proper_noun:
+  - id: nom_sg
+    morph:
+      case: nominative
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 1
+    anchor_candidate: true
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: gen_sg
+    morph:
+      case: genitive
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 2
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: par_sg
+    morph:
+      case: partitive
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 3
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: ine_sg
+    morph:
+      case: inessive
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 4
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ela_sg
+    morph:
+      case: elative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 5
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ill_sg
+    morph:
+      case: illative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 6
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ade_sg
+    morph:
+      case: adessive
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 7
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: abl_sg
+    morph:
+      case: ablative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 8
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: all_sg
+    morph:
+      case: allative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 9
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ess_sg
+    morph:
+      case: essive
+      number: singular
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 10
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: tra_sg
+    morph:
+      case: translative
+      number: singular
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 11
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  adjective_non_comparable:
+  - id: pos_nom_sg
+    morph:
+      degree: positive
+      case: nominative
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 1
+    anchor_candidate: true
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: pos_nom_pl
+    morph:
+      degree: positive
+      case: nominative
+      number: plural
+    min_cefr: A1
+    stage: core
+    catalog_order: 2
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: pos_par_sg
+    morph:
+      degree: positive
+      case: partitive
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 3
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: pos_gen_sg
+    morph:
+      degree: positive
+      case: genitive
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 4
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: pos_ine_sg
+    morph:
+      degree: positive
+      case: inessive
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 5
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_ela_sg
+    morph:
+      degree: positive
+      case: elative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 6
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_ill_sg
+    morph:
+      degree: positive
+      case: illative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 7
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_ade_sg
+    morph:
+      degree: positive
+      case: adessive
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 8
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_abl_sg
+    morph:
+      degree: positive
+      case: ablative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 9
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_all_sg
+    morph:
+      degree: positive
+      case: allative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 10
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_par_pl
+    morph:
+      degree: positive
+      case: partitive
+      number: plural
+    min_cefr: A2
+    stage: common
+    catalog_order: 11
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: pos_gen_pl
+    morph:
+      degree: positive
+      case: genitive
+      number: plural
+    min_cefr: A2
+    stage: common
+    catalog_order: 12
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: pos_ine_pl
+    morph:
+      degree: positive
+      case: inessive
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 13
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_ela_pl
+    morph:
+      degree: positive
+      case: elative
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 14
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_ill_pl
+    morph:
+      degree: positive
+      case: illative
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 15
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_ade_pl
+    morph:
+      degree: positive
+      case: adessive
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 16
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_abl_pl
+    morph:
+      degree: positive
+      case: ablative
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 17
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_all_pl
+    morph:
+      degree: positive
+      case: allative
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 18
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_ess_sg
+    morph:
+      degree: positive
+      case: essive
+      number: singular
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 19
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: pos_ess_pl
+    morph:
+      degree: positive
+      case: essive
+      number: plural
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 20
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: pos_tra_sg
+    morph:
+      degree: positive
+      case: translative
+      number: singular
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 21
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: pos_tra_pl
+    morph:
+      degree: positive
+      case: translative
+      number: plural
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 22
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: pos_abe_sg
+    morph:
+      degree: positive
+      case: abessive
+      number: singular
+    min_cefr: B2
+    stage: rare
+    catalog_order: 23
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_rare_cases
+    allow_rare_but_valid: true
+  - id: pos_com_pl
+    morph:
+      degree: positive
+      case: comitative
+      number: plural
+    min_cefr: B2
+    stage: rare
+    catalog_order: 24
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: true
+  - id: pos_ins_pl
+    morph:
+      degree: positive
+      case: instructive
+      number: plural
+    min_cefr: B2
+    stage: rare
+    catalog_order: 25
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: true
+  adjective_comparable:
+  - id: pos_nom_sg
+    morph:
+      degree: positive
+      case: nominative
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 1
+    anchor_candidate: true
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: pos_nom_pl
+    morph:
+      degree: positive
+      case: nominative
+      number: plural
+    min_cefr: A1
+    stage: core
+    catalog_order: 2
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: pos_par_sg
+    morph:
+      degree: positive
+      case: partitive
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 3
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: pos_gen_sg
+    morph:
+      degree: positive
+      case: genitive
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 4
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: pos_ine_sg
+    morph:
+      degree: positive
+      case: inessive
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 5
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_ela_sg
+    morph:
+      degree: positive
+      case: elative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 6
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_ill_sg
+    morph:
+      degree: positive
+      case: illative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 7
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_ade_sg
+    morph:
+      degree: positive
+      case: adessive
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 8
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_abl_sg
+    morph:
+      degree: positive
+      case: ablative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 9
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_all_sg
+    morph:
+      degree: positive
+      case: allative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 10
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_par_pl
+    morph:
+      degree: positive
+      case: partitive
+      number: plural
+    min_cefr: A2
+    stage: common
+    catalog_order: 11
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: pos_gen_pl
+    morph:
+      degree: positive
+      case: genitive
+      number: plural
+    min_cefr: A2
+    stage: common
+    catalog_order: 12
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: pos_ine_pl
+    morph:
+      degree: positive
+      case: inessive
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 13
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_ela_pl
+    morph:
+      degree: positive
+      case: elative
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 14
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_ill_pl
+    morph:
+      degree: positive
+      case: illative
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 15
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_ade_pl
+    morph:
+      degree: positive
+      case: adessive
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 16
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_abl_pl
+    morph:
+      degree: positive
+      case: ablative
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 17
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_all_pl
+    morph:
+      degree: positive
+      case: allative
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 18
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: cmp_nom_sg
+    morph:
+      degree: comparative
+      case: nominative
+      number: singular
+    min_cefr: A2
+    stage: common
+    catalog_order: 19
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: comparison
+    allow_rare_but_valid: false
+  - id: cmp_par_sg
+    morph:
+      degree: comparative
+      case: partitive
+      number: singular
+    min_cefr: A2
+    stage: common
+    catalog_order: 20
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: comparison
+    allow_rare_but_valid: false
+  - id: pos_ess_sg
+    morph:
+      degree: positive
+      case: essive
+      number: singular
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 21
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: pos_ess_pl
+    morph:
+      degree: positive
+      case: essive
+      number: plural
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 22
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: pos_tra_sg
+    morph:
+      degree: positive
+      case: translative
+      number: singular
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 23
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: pos_tra_pl
+    morph:
+      degree: positive
+      case: translative
+      number: plural
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 24
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: sup_nom_sg
+    morph:
+      degree: superlative
+      case: nominative
+      number: singular
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 25
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: comparison
+    allow_rare_but_valid: false
+  - id: pos_abe_sg
+    morph:
+      degree: positive
+      case: abessive
+      number: singular
+    min_cefr: B2
+    stage: rare
+    catalog_order: 26
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_rare_cases
+    allow_rare_but_valid: true
+  - id: pos_com_pl
+    morph:
+      degree: positive
+      case: comitative
+      number: plural
+    min_cefr: B2
+    stage: rare
+    catalog_order: 27
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: true
+  - id: pos_ins_pl
+    morph:
+      degree: positive
+      case: instructive
+      number: plural
+    min_cefr: B2
+    stage: rare
+    catalog_order: 28
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: true
+  - id: sup_par_sg
+    morph:
+      degree: superlative
+      case: partitive
+      number: singular
+    min_cefr: B2
+    stage: rare
+    catalog_order: 29
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: comparison
+    allow_rare_but_valid: true
+  verb_full:
+  - id: inf1_basic
+    morph:
+      verb_form: infinitive
+      variant: inf1_basic
+    min_cefr: A1
+    stage: core
+    catalog_order: 1
+    anchor_candidate: true
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_infinitive_core
+    allow_rare_but_valid: false
+  - id: ind_pres_act_aff_1sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: present
+      voice: active
+      polarity: affirmative
+      person: 1
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 2
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_present
+    allow_rare_but_valid: false
+  - id: ind_pres_act_aff_2sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: present
+      voice: active
+      polarity: affirmative
+      person: 2
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 3
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_present
+    allow_rare_but_valid: false
+  - id: ind_pres_act_aff_3sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: present
+      voice: active
+      polarity: affirmative
+      person: 3
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 4
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_present
+    allow_rare_but_valid: false
+  - id: ind_pres_act_aff_1pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: present
+      voice: active
+      polarity: affirmative
+      person: 1
+      number: plural
+    min_cefr: A1
+    stage: common
+    catalog_order: 5
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_present
+    allow_rare_but_valid: false
+  - id: ind_pres_act_aff_2pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: present
+      voice: active
+      polarity: affirmative
+      person: 2
+      number: plural
+    min_cefr: A1
+    stage: common
+    catalog_order: 6
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_present
+    allow_rare_but_valid: false
+  - id: ind_pres_act_aff_3pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: present
+      voice: active
+      polarity: affirmative
+      person: 3
+      number: plural
+    min_cefr: A1
+    stage: common
+    catalog_order: 7
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_present
+    allow_rare_but_valid: false
+  - id: ind_pres_act_neg_1sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: present
+      voice: active
+      polarity: negative
+      person: 1
+      number: singular
+    surface_shape: analytic
+    min_cefr: A1
+    stage: core
+    catalog_order: 8
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_connegative
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_present
+    allow_rare_but_valid: false
+  - id: ind_pres_act_neg_2sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: present
+      voice: active
+      polarity: negative
+      person: 2
+      number: singular
+    surface_shape: analytic
+    min_cefr: A1
+    stage: core
+    catalog_order: 9
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_connegative
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_present
+    allow_rare_but_valid: false
+  - id: ind_pres_act_neg_3sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: present
+      voice: active
+      polarity: negative
+      person: 3
+      number: singular
+    surface_shape: analytic
+    min_cefr: A1
+    stage: core
+    catalog_order: 10
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_connegative
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_present
+    allow_rare_but_valid: false
+  - id: ind_pres_act_neg_1pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: present
+      voice: active
+      polarity: negative
+      person: 1
+      number: plural
+    surface_shape: analytic
+    min_cefr: A1
+    stage: common
+    catalog_order: 11
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_connegative
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_present
+    allow_rare_but_valid: false
+  - id: ind_pres_act_neg_2pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: present
+      voice: active
+      polarity: negative
+      person: 2
+      number: plural
+    surface_shape: analytic
+    min_cefr: A1
+    stage: common
+    catalog_order: 12
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_connegative
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_present
+    allow_rare_but_valid: false
+  - id: ind_pres_act_neg_3pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: present
+      voice: active
+      polarity: negative
+      person: 3
+      number: plural
+    surface_shape: analytic
+    min_cefr: A1
+    stage: common
+    catalog_order: 13
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_connegative
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_present
+    allow_rare_but_valid: false
+  - id: imp_2sg_aff
+    morph:
+      verb_form: finite
+      mood: imperative
+      polarity: affirmative
+      person: 2
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 14
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_imperative
+    allow_rare_but_valid: false
+  - id: imp_2sg_neg
+    morph:
+      verb_form: finite
+      mood: imperative
+      polarity: negative
+      person: 2
+      number: singular
+    surface_shape: analytic
+    min_cefr: A1
+    stage: core
+    catalog_order: 15
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_connegative
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_imperative
+    allow_rare_but_valid: false
+  - id: ind_past_act_aff_1sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: past
+      voice: active
+      polarity: affirmative
+      person: 1
+      number: singular
+    min_cefr: A2
+    stage: common
+    catalog_order: 16
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_past
+    allow_rare_but_valid: false
+  - id: ind_past_act_aff_2sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: past
+      voice: active
+      polarity: affirmative
+      person: 2
+      number: singular
+    min_cefr: A2
+    stage: common
+    catalog_order: 17
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_past
+    allow_rare_but_valid: false
+  - id: ind_past_act_aff_3sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: past
+      voice: active
+      polarity: affirmative
+      person: 3
+      number: singular
+    min_cefr: A2
+    stage: common
+    catalog_order: 18
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_past
+    allow_rare_but_valid: false
+  - id: ind_past_act_aff_1pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: past
+      voice: active
+      polarity: affirmative
+      person: 1
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 19
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_past
+    allow_rare_but_valid: false
+  - id: ind_past_act_aff_2pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: past
+      voice: active
+      polarity: affirmative
+      person: 2
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 20
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_past
+    allow_rare_but_valid: false
+  - id: ind_past_act_aff_3pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: past
+      voice: active
+      polarity: affirmative
+      person: 3
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 21
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_past
+    allow_rare_but_valid: false
+  - id: ind_past_act_neg_1sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: past
+      voice: active
+      polarity: negative
+      person: 1
+      number: singular
+    surface_shape: analytic
+    min_cefr: A2
+    stage: common
+    catalog_order: 22
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_past
+    allow_rare_but_valid: false
+  - id: ind_past_act_neg_2sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: past
+      voice: active
+      polarity: negative
+      person: 2
+      number: singular
+    surface_shape: analytic
+    min_cefr: A2
+    stage: common
+    catalog_order: 23
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_past
+    allow_rare_but_valid: false
+  - id: ind_past_act_neg_3sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: past
+      voice: active
+      polarity: negative
+      person: 3
+      number: singular
+    surface_shape: analytic
+    min_cefr: A2
+    stage: common
+    catalog_order: 24
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_past
+    allow_rare_but_valid: false
+  - id: ind_past_act_neg_1pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: past
+      voice: active
+      polarity: negative
+      person: 1
+      number: plural
+    surface_shape: analytic
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 25
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_past
+    allow_rare_but_valid: false
+  - id: ind_past_act_neg_2pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: past
+      voice: active
+      polarity: negative
+      person: 2
+      number: plural
+    surface_shape: analytic
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 26
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_past
+    allow_rare_but_valid: false
+  - id: ind_past_act_neg_3pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: past
+      voice: active
+      polarity: negative
+      person: 3
+      number: plural
+    surface_shape: analytic
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 27
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_past
+    allow_rare_but_valid: false
+  - id: ind_perf_act_aff_1sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: perfect
+      voice: active
+      polarity: affirmative
+      person: 1
+      number: singular
+    surface_shape: analytic
+    min_cefr: A2
+    stage: common
+    anchor_candidate: false
+    component_roles:
+    - auxiliary_finite
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 28
+  - id: ind_perf_act_aff_2sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: perfect
+      voice: active
+      polarity: affirmative
+      person: 2
+      number: singular
+    surface_shape: analytic
+    min_cefr: A2
+    stage: common
+    anchor_candidate: false
+    component_roles:
+    - auxiliary_finite
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 29
+  - id: ind_perf_act_aff_3sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: perfect
+      voice: active
+      polarity: affirmative
+      person: 3
+      number: singular
+    surface_shape: analytic
+    min_cefr: A2
+    stage: common
+    anchor_candidate: false
+    component_roles:
+    - auxiliary_finite
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 30
+  - id: ind_perf_act_aff_1pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: perfect
+      voice: active
+      polarity: affirmative
+      person: 1
+      number: plural
+    surface_shape: analytic
+    min_cefr: A2
+    stage: common
+    anchor_candidate: false
+    component_roles:
+    - auxiliary_finite
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 31
+  - id: ind_perf_act_aff_2pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: perfect
+      voice: active
+      polarity: affirmative
+      person: 2
+      number: plural
+    surface_shape: analytic
+    min_cefr: A2
+    stage: common
+    anchor_candidate: false
+    component_roles:
+    - auxiliary_finite
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 32
+  - id: ind_perf_act_aff_3pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: perfect
+      voice: active
+      polarity: affirmative
+      person: 3
+      number: plural
+    surface_shape: analytic
+    min_cefr: A2
+    stage: common
+    anchor_candidate: false
+    component_roles:
+    - auxiliary_finite
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 33
+  - id: ind_perf_act_neg_1sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: perfect
+      voice: active
+      polarity: negative
+      person: 1
+      number: singular
+    surface_shape: analytic
+    min_cefr: A2
+    stage: common
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - auxiliary_connegative
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 34
+  - id: ind_perf_act_neg_2sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: perfect
+      voice: active
+      polarity: negative
+      person: 2
+      number: singular
+    surface_shape: analytic
+    min_cefr: A2
+    stage: common
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - auxiliary_connegative
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 35
+  - id: ind_perf_act_neg_3sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: perfect
+      voice: active
+      polarity: negative
+      person: 3
+      number: singular
+    surface_shape: analytic
+    min_cefr: A2
+    stage: common
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - auxiliary_connegative
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 36
+  - id: ind_perf_act_neg_1pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: perfect
+      voice: active
+      polarity: negative
+      person: 1
+      number: plural
+    surface_shape: analytic
+    min_cefr: A2
+    stage: common
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - auxiliary_connegative
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 37
+  - id: ind_perf_act_neg_2pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: perfect
+      voice: active
+      polarity: negative
+      person: 2
+      number: plural
+    surface_shape: analytic
+    min_cefr: A2
+    stage: common
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - auxiliary_connegative
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 38
+  - id: ind_perf_act_neg_3pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: perfect
+      voice: active
+      polarity: negative
+      person: 3
+      number: plural
+    surface_shape: analytic
+    min_cefr: A2
+    stage: common
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - auxiliary_connegative
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 39
+  - id: nut_participle_sg
+    morph:
+      verb_form: participle
+      variant: nut_active
+      number: singular
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 40
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_participle
+    allow_rare_but_valid: false
+  - id: nut_participle_pl
+    morph:
+      verb_form: participle
+      variant: nut_active
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 41
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_participle
+    allow_rare_but_valid: false
+  - id: tu_participle_passive
+    morph:
+      verb_form: participle
+      variant: tu_passive
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 42
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_participle
+    allow_rare_but_valid: false
+  - id: pass_pres_aff
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: present
+      voice: passive
+      polarity: affirmative
+    min_cefr: A2
+    stage: common
+    catalog_order: 43
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_passive
+    allow_rare_but_valid: false
+  - id: pass_pres_neg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: present
+      voice: passive
+      polarity: negative
+    surface_shape: analytic
+    min_cefr: A2
+    stage: common
+    catalog_order: 44
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_passive_connegative
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_passive
+    allow_rare_but_valid: false
+  - id: pass_past_aff
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: past
+      voice: passive
+      polarity: affirmative
+    min_cefr: A2
+    stage: common
+    catalog_order: 45
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_passive
+    allow_rare_but_valid: false
+  - id: pass_past_neg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: past
+      voice: passive
+      polarity: negative
+    surface_shape: analytic
+    min_cefr: A2
+    stage: common
+    catalog_order: 46
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_passive_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_passive
+    allow_rare_but_valid: false
+  - id: inf3_ill
+    morph:
+      verb_form: infinitive
+      variant: inf3
+      case: illative
+    min_cefr: A2
+    stage: common
+    catalog_order: 47
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_ma_infinitive
+    allow_rare_but_valid: false
+  - id: inf3_ine
+    morph:
+      verb_form: infinitive
+      variant: inf3
+      case: inessive
+    min_cefr: A2
+    stage: common
+    catalog_order: 48
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_ma_infinitive
+    allow_rare_but_valid: false
+  - id: inf3_ela
+    morph:
+      verb_form: infinitive
+      variant: inf3
+      case: elative
+    min_cefr: A2
+    stage: common
+    catalog_order: 49
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_ma_infinitive
+    allow_rare_but_valid: false
+  - id: imp_2pl_aff
+    morph:
+      verb_form: finite
+      mood: imperative
+      polarity: affirmative
+      person: 2
+      number: plural
+    min_cefr: A2
+    stage: common
+    catalog_order: 50
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_imperative
+    allow_rare_but_valid: false
+  - id: imp_2pl_neg
+    morph:
+      verb_form: finite
+      mood: imperative
+      polarity: negative
+      person: 2
+      number: plural
+    surface_shape: analytic
+    min_cefr: A2
+    stage: common
+    catalog_order: 51
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_connegative
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_imperative
+    allow_rare_but_valid: false
+  - id: cond_pres_act_aff_1sg
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: present
+      voice: active
+      polarity: affirmative
+      person: 1
+      number: singular
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 52
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_conditional
+    allow_rare_but_valid: false
+  - id: cond_pres_act_aff_2sg
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: present
+      voice: active
+      polarity: affirmative
+      person: 2
+      number: singular
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 53
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_conditional
+    allow_rare_but_valid: false
+  - id: cond_pres_act_aff_3sg
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: present
+      voice: active
+      polarity: affirmative
+      person: 3
+      number: singular
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 54
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_conditional
+    allow_rare_but_valid: false
+  - id: cond_pres_act_aff_1pl
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: present
+      voice: active
+      polarity: affirmative
+      person: 1
+      number: plural
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 55
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_conditional
+    allow_rare_but_valid: false
+  - id: cond_pres_act_aff_2pl
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: present
+      voice: active
+      polarity: affirmative
+      person: 2
+      number: plural
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 56
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_conditional
+    allow_rare_but_valid: false
+  - id: cond_pres_act_aff_3pl
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: present
+      voice: active
+      polarity: affirmative
+      person: 3
+      number: plural
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 57
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_conditional
+    allow_rare_but_valid: false
+  - id: cond_pres_act_neg_1sg
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: present
+      voice: active
+      polarity: negative
+      person: 1
+      number: singular
+    surface_shape: analytic
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 58
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_conditional_connegative
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_conditional
+    allow_rare_but_valid: false
+  - id: cond_pres_act_neg_2sg
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: present
+      voice: active
+      polarity: negative
+      person: 2
+      number: singular
+    surface_shape: analytic
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 59
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_conditional_connegative
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_conditional
+    allow_rare_but_valid: false
+  - id: cond_pres_act_neg_3sg
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: present
+      voice: active
+      polarity: negative
+      person: 3
+      number: singular
+    surface_shape: analytic
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 60
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_conditional_connegative
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_conditional
+    allow_rare_but_valid: false
+  - id: cond_pres_act_neg_1pl
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: present
+      voice: active
+      polarity: negative
+      person: 1
+      number: plural
+    surface_shape: analytic
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 61
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_conditional_connegative
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_conditional
+    allow_rare_but_valid: false
+  - id: cond_pres_act_neg_2pl
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: present
+      voice: active
+      polarity: negative
+      person: 2
+      number: plural
+    surface_shape: analytic
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 62
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_conditional_connegative
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_conditional
+    allow_rare_but_valid: false
+  - id: cond_pres_act_neg_3pl
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: present
+      voice: active
+      polarity: negative
+      person: 3
+      number: plural
+    surface_shape: analytic
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 63
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_conditional_connegative
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_conditional
+    allow_rare_but_valid: false
+  - id: ind_plup_act_aff_1sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: pluperfect
+      voice: active
+      polarity: affirmative
+      person: 1
+      number: singular
+    surface_shape: analytic
+    min_cefr: B1
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - auxiliary_finite
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 64
+  - id: ind_plup_act_aff_2sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: pluperfect
+      voice: active
+      polarity: affirmative
+      person: 2
+      number: singular
+    surface_shape: analytic
+    min_cefr: B1
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - auxiliary_finite
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 65
+  - id: ind_plup_act_aff_3sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: pluperfect
+      voice: active
+      polarity: affirmative
+      person: 3
+      number: singular
+    surface_shape: analytic
+    min_cefr: B1
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - auxiliary_finite
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 66
+  - id: ind_plup_act_aff_1pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: pluperfect
+      voice: active
+      polarity: affirmative
+      person: 1
+      number: plural
+    surface_shape: analytic
+    min_cefr: B1
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - auxiliary_finite
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 67
+  - id: ind_plup_act_aff_2pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: pluperfect
+      voice: active
+      polarity: affirmative
+      person: 2
+      number: plural
+    surface_shape: analytic
+    min_cefr: B1
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - auxiliary_finite
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 68
+  - id: ind_plup_act_aff_3pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: pluperfect
+      voice: active
+      polarity: affirmative
+      person: 3
+      number: plural
+    surface_shape: analytic
+    min_cefr: B1
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - auxiliary_finite
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 69
+  - id: ind_plup_act_neg_1sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: pluperfect
+      voice: active
+      polarity: negative
+      person: 1
+      number: singular
+    surface_shape: analytic
+    min_cefr: B1
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - auxiliary_past_participle
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 70
+  - id: ind_plup_act_neg_2sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: pluperfect
+      voice: active
+      polarity: negative
+      person: 2
+      number: singular
+    surface_shape: analytic
+    min_cefr: B1
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - auxiliary_past_participle
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 71
+  - id: ind_plup_act_neg_3sg
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: pluperfect
+      voice: active
+      polarity: negative
+      person: 3
+      number: singular
+    surface_shape: analytic
+    min_cefr: B1
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - auxiliary_past_participle
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 72
+  - id: ind_plup_act_neg_1pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: pluperfect
+      voice: active
+      polarity: negative
+      person: 1
+      number: plural
+    surface_shape: analytic
+    min_cefr: B1
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - auxiliary_past_participle
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 73
+  - id: ind_plup_act_neg_2pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: pluperfect
+      voice: active
+      polarity: negative
+      person: 2
+      number: plural
+    surface_shape: analytic
+    min_cefr: B1
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - auxiliary_past_participle
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 74
+  - id: ind_plup_act_neg_3pl
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: pluperfect
+      voice: active
+      polarity: negative
+      person: 3
+      number: plural
+    surface_shape: analytic
+    min_cefr: B1
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - auxiliary_past_participle
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 75
+  - id: pass_cond_aff
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: present
+      voice: passive
+      polarity: affirmative
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 76
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_conditional
+    allow_rare_but_valid: false
+  - id: pass_cond_neg
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: present
+      voice: passive
+      polarity: negative
+    surface_shape: analytic
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 77
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - lexical_passive_conditional_connegative
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_conditional
+    allow_rare_but_valid: false
+  - id: inf3_ade
+    morph:
+      verb_form: infinitive
+      variant: inf3
+      case: adessive
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 78
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_ma_infinitive
+    allow_rare_but_valid: false
+  - id: inf3_abe
+    morph:
+      verb_form: infinitive
+      variant: inf3
+      case: abessive
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 79
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_ma_infinitive
+    allow_rare_but_valid: false
+  - id: cond_perf_act_aff_1sg
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: perfect
+      voice: active
+      polarity: affirmative
+      person: 1
+      number: singular
+    surface_shape: analytic
+    min_cefr: B2
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - auxiliary_finite
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 80
+  - id: cond_perf_act_aff_2sg
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: perfect
+      voice: active
+      polarity: affirmative
+      person: 2
+      number: singular
+    surface_shape: analytic
+    min_cefr: B2
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - auxiliary_finite
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 81
+  - id: cond_perf_act_aff_3sg
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: perfect
+      voice: active
+      polarity: affirmative
+      person: 3
+      number: singular
+    surface_shape: analytic
+    min_cefr: B2
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - auxiliary_finite
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 82
+  - id: cond_perf_act_aff_1pl
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: perfect
+      voice: active
+      polarity: affirmative
+      person: 1
+      number: plural
+    surface_shape: analytic
+    min_cefr: B2
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - auxiliary_finite
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 83
+  - id: cond_perf_act_aff_2pl
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: perfect
+      voice: active
+      polarity: affirmative
+      person: 2
+      number: plural
+    surface_shape: analytic
+    min_cefr: B2
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - auxiliary_finite
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 84
+  - id: cond_perf_act_aff_3pl
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: perfect
+      voice: active
+      polarity: affirmative
+      person: 3
+      number: plural
+    surface_shape: analytic
+    min_cefr: B2
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - auxiliary_finite
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 85
+  - id: cond_perf_act_neg_1sg
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: perfect
+      voice: active
+      polarity: negative
+      person: 1
+      number: singular
+    surface_shape: analytic
+    min_cefr: B2
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - auxiliary_conditional_connegative
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 86
+  - id: cond_perf_act_neg_2sg
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: perfect
+      voice: active
+      polarity: negative
+      person: 2
+      number: singular
+    surface_shape: analytic
+    min_cefr: B2
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - auxiliary_conditional_connegative
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 87
+  - id: cond_perf_act_neg_3sg
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: perfect
+      voice: active
+      polarity: negative
+      person: 3
+      number: singular
+    surface_shape: analytic
+    min_cefr: B2
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - auxiliary_conditional_connegative
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 88
+  - id: cond_perf_act_neg_1pl
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: perfect
+      voice: active
+      polarity: negative
+      person: 1
+      number: plural
+    surface_shape: analytic
+    min_cefr: B2
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - auxiliary_conditional_connegative
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 89
+  - id: cond_perf_act_neg_2pl
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: perfect
+      voice: active
+      polarity: negative
+      person: 2
+      number: plural
+    surface_shape: analytic
+    min_cefr: B2
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - auxiliary_conditional_connegative
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 90
+  - id: cond_perf_act_neg_3pl
+    morph:
+      verb_form: finite
+      mood: conditional
+      tense: perfect
+      voice: active
+      polarity: negative
+      person: 3
+      number: plural
+    surface_shape: analytic
+    min_cefr: B2
+    stage: secondary
+    anchor_candidate: false
+    component_roles:
+    - negative_verb
+    - auxiliary_conditional_connegative
+    - lexical_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: false
+    catalog_order: 91
+  - id: part_va_active
+    morph:
+      verb_form: participle
+      variant: va_active
+    min_cefr: B2
+    stage: rare
+    catalog_order: 92
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_participle
+    allow_rare_but_valid: true
+  - id: inf2_ine
+    morph:
+      verb_form: infinitive
+      variant: inf2
+      case: inessive
+    min_cefr: B2
+    stage: rare
+    catalog_order: 93
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_rare_nonfinite
+    allow_rare_but_valid: true
+  - id: pass_perf_aff
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: perfect
+      voice: passive
+      polarity: affirmative
+    surface_shape: analytic
+    min_cefr: B2
+    stage: rare
+    catalog_order: 94
+    anchor_candidate: false
+    component_roles:
+    - auxiliary_finite
+    - lexical_passive_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: true
+  - id: pass_plup_aff
+    morph:
+      verb_form: finite
+      mood: indicative
+      tense: pluperfect
+      voice: passive
+      polarity: affirmative
+    surface_shape: analytic
+    min_cefr: B2
+    stage: rare
+    catalog_order: 95
+    anchor_candidate: false
+    component_roles:
+    - auxiliary_finite
+    - lexical_passive_past_participle
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_compound_tense
+    allow_rare_but_valid: true
+  - id: inf2_ins
+    morph:
+      verb_form: infinitive
+      variant: inf2
+      case: instructive
+    min_cefr: B2
+    stage: rare
+    catalog_order: 96
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_rare_nonfinite
+    allow_rare_but_valid: true
+  - id: part_va_passive
+    morph:
+      verb_form: participle
+      variant: va_passive
+    min_cefr: B2
+    stage: rare
+    catalog_order: 97
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_participle
+    allow_rare_but_valid: true
+  - id: part_agent
+    morph:
+      verb_form: participle
+      variant: agent
+    min_cefr: B2
+    stage: rare
+    catalog_order: 98
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_participle
+    allow_rare_but_valid: true
+  - id: part_negative
+    morph:
+      verb_form: participle
+      variant: negative
+    min_cefr: B2
+    stage: rare
+    catalog_order: 99
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_participle
+    allow_rare_but_valid: true
+  - id: imp_3sg_aff
+    morph:
+      verb_form: finite
+      mood: imperative
+      polarity: affirmative
+      person: 3
+      number: singular
+    min_cefr: B2
+    stage: rare
+    catalog_order: 100
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_imperative
+    allow_rare_but_valid: true
+  - id: imp_3pl_aff
+    morph:
+      verb_form: finite
+      mood: imperative
+      polarity: affirmative
+      person: 3
+      number: plural
+    min_cefr: B2
+    stage: rare
+    catalog_order: 101
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: verb_imperative
+    allow_rare_but_valid: true
+  pronoun_nominal:
+  - id: nom_sg
+    morph:
+      case: nominative
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 1
+    anchor_candidate: true
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: nom_pl
+    morph:
+      case: nominative
+      number: plural
+    min_cefr: A1
+    stage: core
+    catalog_order: 2
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: par_sg
+    morph:
+      case: partitive
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 3
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: gen_sg
+    morph:
+      case: genitive
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 4
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: ine_sg
+    morph:
+      case: inessive
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 5
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ela_sg
+    morph:
+      case: elative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 6
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ill_sg
+    morph:
+      case: illative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 7
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ade_sg
+    morph:
+      case: adessive
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 8
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: abl_sg
+    morph:
+      case: ablative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 9
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: all_sg
+    morph:
+      case: allative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 10
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: par_pl
+    morph:
+      case: partitive
+      number: plural
+    min_cefr: A2
+    stage: common
+    catalog_order: 11
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: gen_pl
+    morph:
+      case: genitive
+      number: plural
+    min_cefr: A2
+    stage: common
+    catalog_order: 12
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: ine_pl
+    morph:
+      case: inessive
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 13
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ela_pl
+    morph:
+      case: elative
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 14
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ill_pl
+    morph:
+      case: illative
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 15
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ade_pl
+    morph:
+      case: adessive
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 16
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: abl_pl
+    morph:
+      case: ablative
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 17
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: all_pl
+    morph:
+      case: allative
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 18
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ess_sg
+    morph:
+      case: essive
+      number: singular
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 19
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: ess_pl
+    morph:
+      case: essive
+      number: plural
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 20
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: tra_sg
+    morph:
+      case: translative
+      number: singular
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 21
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: tra_pl
+    morph:
+      case: translative
+      number: plural
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 22
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: abe_sg
+    morph:
+      case: abessive
+      number: singular
+    min_cefr: B2
+    stage: rare
+    catalog_order: 23
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_rare_cases
+    allow_rare_but_valid: true
+  pronoun_personal:
+  - id: nom
+    morph:
+      case: nominative
+    min_cefr: A1
+    stage: core
+    catalog_order: 1
+    anchor_candidate: true
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: gen
+    morph:
+      case: genitive
+    min_cefr: A1
+    stage: core
+    catalog_order: 2
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: par
+    morph:
+      case: partitive
+    min_cefr: A1
+    stage: core
+    catalog_order: 3
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: acc
+    morph:
+      case: accusative
+    min_cefr: A1
+    stage: core
+    catalog_order: 4
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: ine
+    morph:
+      case: inessive
+    min_cefr: A1
+    stage: common
+    catalog_order: 5
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ela
+    morph:
+      case: elative
+    min_cefr: A1
+    stage: common
+    catalog_order: 6
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ill
+    morph:
+      case: illative
+    min_cefr: A1
+    stage: common
+    catalog_order: 7
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ade
+    morph:
+      case: adessive
+    min_cefr: A1
+    stage: common
+    catalog_order: 8
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: abl
+    morph:
+      case: ablative
+    min_cefr: A1
+    stage: common
+    catalog_order: 9
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: all
+    morph:
+      case: allative
+    min_cefr: A1
+    stage: common
+    catalog_order: 10
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ess
+    morph:
+      case: essive
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 11
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: tra
+    morph:
+      case: translative
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 12
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  numeral_cardinal:
+  - id: nom_sg
+    morph:
+      case: nominative
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 1
+    anchor_candidate: true
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: gen_sg
+    morph:
+      case: genitive
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 2
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: par_sg
+    morph:
+      case: partitive
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 3
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: ine_sg
+    morph:
+      case: inessive
+      number: singular
+    min_cefr: A2
+    stage: common
+    catalog_order: 4
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ela_sg
+    morph:
+      case: elative
+      number: singular
+    min_cefr: A2
+    stage: common
+    catalog_order: 5
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ill_sg
+    morph:
+      case: illative
+      number: singular
+    min_cefr: A2
+    stage: common
+    catalog_order: 6
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ade_sg
+    morph:
+      case: adessive
+      number: singular
+    min_cefr: A2
+    stage: common
+    catalog_order: 7
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: abl_sg
+    morph:
+      case: ablative
+      number: singular
+    min_cefr: A2
+    stage: common
+    catalog_order: 8
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: all_sg
+    morph:
+      case: allative
+      number: singular
+    min_cefr: A2
+    stage: common
+    catalog_order: 9
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: ess_sg
+    morph:
+      case: essive
+      number: singular
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 10
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: tra_sg
+    morph:
+      case: translative
+      number: singular
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 11
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  numeral_ordinal:
+  - id: pos_nom_sg
+    morph:
+      degree: positive
+      case: nominative
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 1
+    anchor_candidate: true
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: pos_nom_pl
+    morph:
+      degree: positive
+      case: nominative
+      number: plural
+    min_cefr: A1
+    stage: core
+    catalog_order: 2
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: pos_par_sg
+    morph:
+      degree: positive
+      case: partitive
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 3
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: pos_gen_sg
+    morph:
+      degree: positive
+      case: genitive
+      number: singular
+    min_cefr: A1
+    stage: core
+    catalog_order: 4
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: pos_ine_sg
+    morph:
+      degree: positive
+      case: inessive
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 5
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_ela_sg
+    morph:
+      degree: positive
+      case: elative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 6
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_ill_sg
+    morph:
+      degree: positive
+      case: illative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 7
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_ade_sg
+    morph:
+      degree: positive
+      case: adessive
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 8
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_abl_sg
+    morph:
+      degree: positive
+      case: ablative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 9
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_all_sg
+    morph:
+      degree: positive
+      case: allative
+      number: singular
+    min_cefr: A1
+    stage: common
+    catalog_order: 10
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_par_pl
+    morph:
+      degree: positive
+      case: partitive
+      number: plural
+    min_cefr: A2
+    stage: common
+    catalog_order: 11
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: pos_gen_pl
+    morph:
+      degree: positive
+      case: genitive
+      number: plural
+    min_cefr: A2
+    stage: common
+    catalog_order: 12
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: false
+  - id: pos_ine_pl
+    morph:
+      degree: positive
+      case: inessive
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 13
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_ela_pl
+    morph:
+      degree: positive
+      case: elative
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 14
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_ill_pl
+    morph:
+      degree: positive
+      case: illative
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 15
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_ade_pl
+    morph:
+      degree: positive
+      case: adessive
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 16
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_abl_pl
+    morph:
+      degree: positive
+      case: ablative
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 17
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_all_pl
+    morph:
+      degree: positive
+      case: allative
+      number: plural
+    min_cefr: A2
+    stage: secondary
+    catalog_order: 18
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_local_cases
+    allow_rare_but_valid: false
+  - id: pos_ess_sg
+    morph:
+      degree: positive
+      case: essive
+      number: singular
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 19
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: pos_ess_pl
+    morph:
+      degree: positive
+      case: essive
+      number: plural
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 20
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: pos_tra_sg
+    morph:
+      degree: positive
+      case: translative
+      number: singular
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 21
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: pos_tra_pl
+    morph:
+      degree: positive
+      case: translative
+      number: plural
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 22
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_secondary_cases
+    allow_rare_but_valid: false
+  - id: pos_abe_sg
+    morph:
+      degree: positive
+      case: abessive
+      number: singular
+    min_cefr: B2
+    stage: rare
+    catalog_order: 23
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_rare_cases
+    allow_rare_but_valid: true
+  - id: pos_com_pl
+    morph:
+      degree: positive
+      case: comitative
+      number: plural
+    min_cefr: B2
+    stage: rare
+    catalog_order: 24
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: true
+  - id: pos_ins_pl
+    morph:
+      degree: positive
+      case: instructive
+      number: plural
+    min_cefr: B2
+    stage: rare
+    catalog_order: 25
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: nominal_core_cases
+    allow_rare_but_valid: true
+  adverb_comparable:
+  - id: positive
+    morph:
+      degree: positive
+    min_cefr: A1
+    stage: core
+    catalog_order: 1
+    anchor_candidate: true
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: comparison
+    allow_rare_but_valid: false
+  - id: comparative
+    morph:
+      degree: comparative
+    min_cefr: A2
+    stage: common
+    catalog_order: 2
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: comparison
+    allow_rare_but_valid: false
+  - id: superlative
+    morph:
+      degree: superlative
+    min_cefr: B1
+    stage: secondary
+    catalog_order: 3
+    anchor_candidate: false
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: comparison
+    allow_rare_but_valid: false
+  invariant:
+  - id: base
+    morph:
+      slot: base
+    min_cefr: A1
+    stage: core
+    catalog_order: 1
+    anchor_candidate: true
+    surface_shape: synthetic
+    component_roles:
+    - lexical
+    variants:
+    - variant_key: canonical
+      language_register: standard
+      modes: *id001
+    review_policy: invariant_base
+    allow_rare_but_valid: false

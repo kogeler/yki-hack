@@ -1,0 +1,14 @@
+---
+# The playbook loads every active YKI_* value from the project .env file.
+
+# Optional Google provider credential. Set this path only when deploying with
+# YKI_LLM_PROVIDER=google.
+yki_hack_google_service_account_key_src: ""
+
+# Existing Codex home on the managed host. The role copies auth.json into its
+# own writable home; the source directory is never mounted in the container.
+yki_hack_codex_credentials_dir: "/home/debian/.codex"
+
+# Start with clean server-side runtime state. Set true only for an intentional
+# restore from the controller's data/ directory.
+yki_hack_sync_data: false

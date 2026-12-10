@@ -1,0 +1,19 @@
+{
+  "corpora": {
+    "YLENEWS_FI_2024_S": {
+      "attrs": {
+        "p": ["word", "lemma", "pos", "msd"],
+        "s": ["text_date", "text_title"],
+        "a": []
+      },
+      "info": {
+        "Charset": "utf8",
+        "Size": "25000000",
+        "Sentences": "1400000",
+        "Updated": "2025-01-15"
+      }
+    }
+  },
+  "total_size": 25000000,
+  "total_sentences": 1400000
+}

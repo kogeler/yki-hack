@@ -1,0 +1,50 @@
+---
+# SPDX-License-Identifier: Apache-2.0
+
+- name: yki-hack | main | preflight
+  ansible.builtin.include_tasks:
+    file: preflight.yml
+    apply:
+      tags: ["yki-hack", "yki_hack", "yki-hack-preflight", "yki_hack_preflight"]
+  when: yki_hack_enabled
+  tags: ["yki-hack", "yki_hack", "yki-hack-preflight", "yki_hack_preflight"]
+
+- name: yki-hack | main | install
+  ansible.builtin.include_tasks:
+    file: install.yml
+    apply:
+      tags: ["yki-hack", "yki_hack", "yki-hack-install", "yki_hack_install"]
+  when: yki_hack_enabled
+  tags: ["yki-hack", "yki_hack", "yki-hack-install", "yki_hack_install"]
+
+- name: yki-hack | main | synchronize
+  ansible.builtin.include_tasks:
+    file: sync.yml
+    apply:
+      tags: ["yki-hack", "yki_hack", "yki-hack-sync", "yki_hack_sync"]
+  when: yki_hack_enabled
+  tags: ["yki-hack", "yki_hack", "yki-hack-sync", "yki_hack_sync"]
+
+- name: yki-hack | main | image
+  ansible.builtin.include_tasks:
+    file: image.yml
+    apply:
+      tags: ["yki-hack", "yki_hack", "yki-hack-image", "yki_hack_image"]
+  when: yki_hack_enabled
+  tags: ["yki-hack", "yki_hack", "yki-hack-image", "yki_hack_image"]
+
+- name: yki-hack | main | config
+  ansible.builtin.include_tasks:
+    file: config.yml
+    apply:
+      tags: ["yki-hack", "yki_hack", "yki-hack-config", "yki_hack_config"]
+  when: yki_hack_enabled
+  tags: ["yki-hack", "yki_hack", "yki-hack-config", "yki_hack_config"]
+
+- name: yki-hack | main | services
+  ansible.builtin.include_tasks:
+    file: services.yml
+    apply:
+      tags: ["yki-hack", "yki_hack", "yki-hack-services", "yki_hack_services"]
+  when: yki_hack_enabled
+  tags: ["yki-hack", "yki_hack", "yki-hack-services", "yki_hack_services"]

@@ -1,0 +1,2050 @@
+# Finnish Language Learning Theme Catalog
+# For YKI exam preparation and real-life communication skills
+# Targeted at Russian-speaking immigrants in Finland
+# The nine primary YKI subject areas follow the Finnish National Agency for
+# Education list. Each is attached to one primary category through
+# `yki_area_fi`; the remaining categories provide cross-cutting practice.
+# Source: https://www.oph.fi/fi/koulutus-ja-tutkinnot/ennen-yki-testia
+
+# =============================================================================
+# 1. Greetings and introductions
+# =============================================================================
+
+[[category]]
+id = "greetings"
+name_ru = "О себе: биография и знакомство"
+order = 1
+yki_area_fi = "Minä ja taustani"
+
+[[category.topic]]
+id = "greetings.basic_hello"
+name_ru = "Основные приветствия"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["hei", "terve", "kuulua", "nähdä", "tavata"]
+seed_vector = ["hei", "terve", "huomenta", "päivää", "hyvää iltaa", "mitä kuuluu"]
+
+[[category.topic]]
+id = "greetings.goodbye"
+name_ru = "Прощание"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["hyvästellä", "lähteä", "lähtö", "palata", "nähdä"]
+seed_vector = ["näkemiin", "hei hei", "hyvästi", "palataan", "nähdään"]
+
+[[category.topic]]
+id = "greetings.introduce_self"
+name_ru = "Представление себя"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["nimi", "olla", "asua", "tulla", "kotoisin"]
+seed_vector = ["nimeni on", "olen kotoisin", "asun täällä", "tulen Venäjältä"]
+
+[[category.topic]]
+id = "greetings.introduce_others"
+name_ru = "Представление других людей"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["tämä", "kaveri", "ystävä", "puoliso", "tuttu"]
+
+[[category.topic]]
+id = "greetings.polite_phrases"
+name_ru = "Вежливые фразы"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kiitos", "kiittää", "anteeksi", "pahoitella", "kohtelias"]
+seed_vector = ["kiitos paljon", "anteeksi häiriö", "ole hyvä", "ei kestä"]
+
+[[category.topic]]
+id = "greetings.how_are_you"
+name_ru = "Как дела?"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kuulua", "voida", "jaksaa", "hyvä", "huono"]
+seed_vector = ["mitä kuuluu", "kuinka voit", "ihan hyvin", "kiitos", "entä sinä"]
+
+[[category.topic]]
+id = "greetings.where_from"
+name_ru = "Откуда вы?"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kotimaa", "maa", "kaupunki", "kieli", "asua", "puhua"]
+seed_vector = ["mistä olet kotoisin", "olen kotoisin Venäjältä", "mistä tulet", "asun Helsingissä"]
+
+[[category.topic]]
+id = "greetings.small_talk"
+name_ru = "Короткий разговор (small talk)"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["sää", "viikonloppu", "loma", "mukava", "kiva"]
+
+[[category.topic]]
+id = "greetings.formal_address"
+name_ru = "Формальное обращение"
+cefr = "A2"
+modes = ["yki"]
+seed_lemmas = ["herra", "rouva", "teititellä", "arvoisa", "sinuttelu"]
+
+[[category.topic]]
+id = "greetings.phone_greeting"
+name_ru = "Приветствие по телефону"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["soittaa", "puhelin", "puhelu", "vastata", "numero"]
+
+[[category.topic]]
+id = "greetings.networking_formal"
+name_ru = "Нетворкинг и формальные знакомства"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["verkostoitua", "esittäytyä", "tausta", "yhteistyö", "vaihtaa"]
+
+[[category.topic]]
+id = "greetings.small_talk_followups"
+name_ru = "Неформальный small talk с уточняющими вопросами"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kysyä", "suunnitelma", "tavata", "jatkaa", "kertoa"]
+
+[[category.topic]]
+id = "greetings.politeness_registers"
+name_ru = "Выбор вежливого регистра (sinutella/teititellä)"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["sinutella", "teititellä", "kohtelias", "sävy", "puhuttelu"]
+
+[[category.topic]]
+id = "greetings.professional_event_networking"
+name_ru = "Нетворкинг на профессиональных мероприятиях"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["seminaari", "esitellä", "kontakti", "jatkokeskustelu", "tapahtuma"]
+
+[[category.topic]]
+id = "greetings.conflict_deescalation"
+name_ru = "Фразы для деэскалации напряженного диалога"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["rauhoittaa", "selventää", "sopia", "pahoitella", "ymmärtää"]
+
+[[category.topic]]
+id = "greetings.personal_details"
+name_ru = "Личные данные: имя, возраст и адрес"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["henkilötieto", "nimi", "ikä", "osoite", "syntymäaika"]
+
+[[category.topic]]
+id = "greetings.nationality_and_languages"
+name_ru = "Национальность, родной язык и знание языков"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kansallisuus", "kansalaisuus", "äidinkieli", "kielitaito", "puhua"]
+
+[[category.topic]]
+id = "greetings.education_background"
+name_ru = "Образование и учебная биография"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["koulutus", "tutkinto", "oppilaitos", "valmistua", "opiskella"]
+
+[[category.topic]]
+id = "greetings.life_story"
+name_ru = "Основные этапы своей жизни"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["elämänvaihe", "kasvaa", "muuttaa", "opiskella", "työskennellä"]
+
+[[category.topic]]
+id = "greetings.identity_and_belonging"
+name_ru = "Личная идентичность, происхождение и принадлежность"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["identiteetti", "tausta", "kuulua", "kotoutua", "monikulttuurinen"]
+
+# =============================================================================
+# 2. Daily life
+# =============================================================================
+
+[[category]]
+id = "daily_life"
+name_ru = "Повседневная жизнь"
+order = 2
+
+[[category.topic]]
+id = "daily_life.morning_routine"
+name_ru = "Утренний распорядок"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["herätä", "nousta", "peseytyä", "pukeutua", "syödä"]
+
+[[category.topic]]
+id = "daily_life.evening_routine"
+name_ru = "Вечерний распорядок"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["illallinen", "suihku", "nukkua", "mennä", "katsoa"]
+
+[[category.topic]]
+id = "daily_life.weekdays"
+name_ru = "Будни и расписание"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["maanantai", "viikko", "aikataulu", "arki", "päivä"]
+
+[[category.topic]]
+id = "daily_life.weekend"
+name_ru = "Выходные"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["viikonloppu", "lauantai", "sunnuntai", "vapaa", "levätä"]
+
+[[category.topic]]
+id = "daily_life.household_chores"
+name_ru = "Домашние дела"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["siivota", "tiskata", "imuroida", "pyykki", "pestä"]
+
+[[category.topic]]
+id = "daily_life.laundry"
+name_ru = "Стирка и уход за одеждой"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["pyykinpesukone", "kuivata", "silittää", "vaate", "pesuaine"]
+
+[[category.topic]]
+id = "daily_life.recycling"
+name_ru = "Сортировка мусора и переработка"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kierrätys", "lajittelu", "jäte", "biojäte", "muovi", "paperi"]
+
+[[category.topic]]
+id = "daily_life.personal_hygiene"
+name_ru = "Личная гигиена"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["hammasharja", "saippua", "pyyhe", "suihku", "sauna"]
+
+[[category.topic]]
+id = "daily_life.pets"
+name_ru = "Домашние животные"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["koira", "kissa", "lemmikki", "ulkoiluttaa", "ruokkia"]
+
+[[category.topic]]
+id = "daily_life.clothing"
+name_ru = "Одежда и обувь"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["takki", "housu", "kenkä", "paita", "pipo", "hansikas"]
+
+[[category.topic]]
+id = "daily_life.work_life_balance"
+name_ru = "Баланс работы и личной жизни"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["ajanhallinta", "priorisoida", "jaksaminen", "rutiini", "tasapaino"]
+
+[[category.topic]]
+id = "daily_life.digital_routines"
+name_ru = "Цифровая рутина и бытовые приложения"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["sovellus", "kirjautua", "muistutus", "päivittää", "ilmoitus"]
+
+[[category.topic]]
+id = "daily_life.shared_household_planning"
+name_ru = "Планирование дел в совместном быту"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["jakaa", "vuoro", "siivous", "sopia", "aikataulu"]
+
+[[category.topic]]
+id = "daily_life.time_management"
+name_ru = "Управление временем и приоритетами"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["tehokkuus", "aikatauluttaa", "lykkääntyä", "kuormitus", "järjestely"]
+
+[[category.topic]]
+id = "daily_life.household_bureaucracy"
+name_ru = "Бытовые административные задачи и дедлайны"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["ilmoitus", "määräpäivä", "hoitaa", "liite", "muistaa"]
+
+# =============================================================================
+# 3. Shopping and services
+# =============================================================================
+
+[[category]]
+id = "shopping"
+name_ru = "Покупки и услуги"
+order = 3
+yki_area_fi = "Kauppa ja palvelut"
+
+[[category.topic]]
+id = "shopping.grocery_store"
+name_ru = "Продуктовый магазин"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kauppa", "ostaa", "maksaa", "hinta", "kassa"]
+
+[[category.topic]]
+id = "shopping.prices"
+name_ru = "Цены и оплата"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["euro", "maksaa", "käteinen", "kortti", "kuitti"]
+
+[[category.topic]]
+id = "shopping.clothes_shopping"
+name_ru = "Покупка одежды"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["sovittaa", "koko", "väri", "sovituskoppi", "alennus"]
+
+[[category.topic]]
+id = "shopping.pharmacy"
+name_ru = "Аптека"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["apteekki", "lääke", "resepti", "särkylääke", "itsehoito"]
+
+[[category.topic]]
+id = "shopping.returns"
+name_ru = "Возврат и обмен товаров"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["palauttaa", "vaihtaa", "kuitti", "takuu", "viallinen"]
+
+[[category.topic]]
+id = "shopping.online_shopping"
+name_ru = "Покупки в интернете"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["tilata", "verkkokauppa", "toimitus", "postipaketti", "seurata"]
+
+[[category.topic]]
+id = "shopping.market_and_sales"
+name_ru = "Рынки и распродажи"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["tori", "kirpputori", "tarjous", "ale", "halpa"]
+
+[[category.topic]]
+id = "shopping.bank_services"
+name_ru = "Банковские услуги"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["pankki", "tili", "kortti", "automaatti", "tunnusluku"]
+
+[[category.topic]]
+id = "shopping.hairdresser"
+name_ru = "Парикмахерская"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kampaamo", "leikata", "hius", "ajanvaraus", "malli"]
+
+[[category.topic]]
+id = "shopping.electronics"
+name_ru = "Электроника и техника"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["puhelin", "tietokone", "laturi", "kuuloke", "tabletti"]
+
+[[category.topic]]
+id = "shopping.consumer_rights"
+name_ru = "Права потребителя и рекламации"
+cefr = "B2"
+modes = ["yki"]
+seed_lemmas = ["kuluttajansuoja", "reklamoida", "virhevastuu", "hyvitys", "sopimusehto"]
+
+[[category.topic]]
+id = "shopping.service_issue_resolution"
+name_ru = "Решение проблем с товарами и услугами"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["virhe", "hyvitys", "vaihto", "palauttaa", "valittaa"]
+
+[[category.topic]]
+id = "shopping.online_banking_and_credit"
+name_ru = "Онлайн-банк, переводы и кредит"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["verkkopankki", "siirtää", "laina", "korko", "eräpäivä"]
+
+[[category.topic]]
+id = "shopping.subscriptions_and_contracts"
+name_ru = "Подписки и регулярные сервисные договоры"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["tilaus", "irtisanoa", "kuukausimaksu", "ehto", "sopimus"]
+
+[[category.topic]]
+id = "shopping.financial_comparison"
+name_ru = "Сравнение стоимости и условий покупки"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["vertailu", "korko", "kokonaishinta", "kuluerä"]
+
+[[category.topic]]
+id = "shopping.complex_complaints"
+name_ru = "Сложные рекламации и претензии"
+cefr = "B2"
+modes = ["yki"]
+seed_lemmas = ["reklamaatio", "korvaus", "todiste", "käsitellä", "vastine"]
+
+[[category.topic]]
+id = "shopping.opening_hours"
+name_ru = "Часы работы магазинов и сервисов"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["aukioloaika", "avata", "sulkea", "arkipäivä", "viikonloppu"]
+
+[[category.topic]]
+id = "shopping.sizes_weights_and_units"
+name_ru = "Размеры, вес и единицы измерения"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["koko", "paino", "kilo", "litra", "mitta"]
+
+[[category.topic]]
+id = "shopping.payment_methods"
+name_ru = "Способы оплаты и чеки"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["maksutapa", "käteinen", "kortti", "kuitti", "lähimaksu"]
+
+[[category.topic]]
+id = "shopping.insurance_services"
+name_ru = "Страховые услуги и возмещение ущерба"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["vakuutus", "vakuutusyhtiö", "korvaus", "vahinko", "omavastuu"]
+
+# =============================================================================
+# 4. Food and restaurants
+# =============================================================================
+
+[[category]]
+id = "food"
+name_ru = "Еда и рестораны"
+order = 4
+
+[[category.topic]]
+id = "food.basic_foods"
+name_ru = "Основные продукты"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["leipä", "maito", "voi", "juusto", "liha", "kala"]
+
+[[category.topic]]
+id = "food.fruits_vegetables"
+name_ru = "Фрукты и овощи"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["omena", "banaani", "tomaatti", "peruna", "porkkana"]
+
+[[category.topic]]
+id = "food.drinks"
+name_ru = "Напитки"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["vesi", "kahvi", "tee", "mehu", "maito", "olut"]
+
+[[category.topic]]
+id = "food.cooking"
+name_ru = "Приготовление еды"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["keittää", "paistaa", "resepti", "uuni", "kattila", "pilkkoa"]
+
+[[category.topic]]
+id = "food.restaurant_ordering"
+name_ru = "Заказ в ресторане"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["tilata", "ruokalista", "annos", "lasku", "tarjoilija"]
+seed_vector = ["saisinko", "haluaisin tilata", "lasku kiitos", "pöytävaraus"]
+
+[[category.topic]]
+id = "food.cafe"
+name_ru = "В кафе"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kahvila", "pulla", "kakku", "erikoiskahvi", "istua"]
+
+[[category.topic]]
+id = "food.dietary_needs"
+name_ru = "Диеты и ограничения"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["allergia", "laktoositon", "gluteeniton", "kasvisruoka", "vegaani"]
+
+[[category.topic]]
+id = "food.finnish_cuisine"
+name_ru = "Финская кухня"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["karjalanpiirakka", "kalakukko", "lohikeitto", "ruisleipä", "mustikka"]
+
+[[category.topic]]
+id = "food.meals"
+name_ru = "Приемы пищи"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["aamiainen", "lounas", "päivällinen", "välipala", "illallinen"]
+
+[[category.topic]]
+id = "food.table_setting"
+name_ru = "Столовые приборы и сервировка"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["lautanen", "haarukka", "veitsi", "lusikka", "lasi"]
+
+[[category.topic]]
+id = "food.compliments_complaints"
+name_ru = "Отзывы о еде"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["hyvä", "maukas", "paha", "suolainen", "makea"]
+
+[[category.topic]]
+id = "food.nutrition_and_labels"
+name_ru = "Пищевая ценность и состав продуктов"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["ravintosisältö", "lisäaine", "suositus", "annoskoko", "terveysvaikutus"]
+
+[[category.topic]]
+id = "food.recipe_adaptation"
+name_ru = "Адаптация рецептов под ситуацию и продукты"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["resepti", "korvata", "ainesosa", "annos", "muokata"]
+
+[[category.topic]]
+id = "food.hosting_guests"
+name_ru = "Прием гостей и меню дома"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["vieras", "tarjota", "kattaa", "maistua", "kutsua"]
+
+[[category.topic]]
+id = "food.product_labels_and_allergens"
+name_ru = "Чтение этикеток и аллергенов"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["ainesosa", "allergeeni", "suola", "sokeri", "pakkausmerkintä"]
+
+[[category.topic]]
+id = "food.sustainable_food_choices"
+name_ru = "Устойчивый выбор продуктов"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kestävä", "alkuperä", "hävikkiruoka", "vaikutus"]
+
+[[category.topic]]
+id = "food.food_ethics_discussion"
+name_ru = "Обсуждение пищевых привычек и этики"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["eettinen", "kulutus", "tuotanto", "perustella"]
+
+# =============================================================================
+# 5. Transport and navigation
+# =============================================================================
+
+[[category]]
+id = "transport"
+name_ru = "Путешествия, транспорт и ориентирование"
+order = 5
+yki_area_fi = "Matkustaminen"
+
+[[category.topic]]
+id = "transport.public_transport"
+name_ru = "Общественный транспорт"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["bussi", "juna", "raitiovaunu", "metro", "pysäkki"]
+
+[[category.topic]]
+id = "transport.tickets"
+name_ru = "Билеты и проездные"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["lippu", "matkakortti", "kertalippu", "kausilippu", "vyöhyke"]
+
+[[category.topic]]
+id = "transport.directions"
+name_ru = "Как пройти? (направления)"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["oikea", "vasen", "suora", "kääntyä", "risteys"]
+seed_vector = ["miten pääsen", "käänny vasemmalle", "jatka suoraan", "se on tuolla"]
+
+[[category.topic]]
+id = "transport.taxi"
+name_ru = "Такси"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["taksi", "tilata", "osoite", "matka", "kuljettaja"]
+
+[[category.topic]]
+id = "transport.bicycle"
+name_ru = "Велосипед"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["pyörä", "polkupyörä", "pyörätie", "kypärä", "lukko"]
+
+[[category.topic]]
+id = "transport.car"
+name_ru = "Автомобиль"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["auto", "ajokortti", "bensiini", "pysäköinti", "vakuutus"]
+
+[[category.topic]]
+id = "transport.train_travel"
+name_ru = "Поездка на поезде"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["rautatieasema", "laituri", "vaunu", "paikka", "varata"]
+
+[[category.topic]]
+id = "transport.flying"
+name_ru = "Перелёты"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["lentokenttä", "lento", "passi", "portti", "matkalaukku"]
+
+[[category.topic]]
+id = "transport.city_places"
+name_ru = "Места в городе"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["keskusta", "kirjasto", "sairaala", "koulu", "kirkko"]
+
+[[category.topic]]
+id = "transport.maps_and_apps"
+name_ru = "Карты и приложения"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kartta", "sovellus", "reitti", "sijainti", "navigoida"]
+
+[[category.topic]]
+id = "transport.incidents_and_reports"
+name_ru = "ДТП и оформление происшествий"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["liikenneonnettomuus", "vahinkoilmoitus", "todistaja", "vastuu", "korvaus"]
+
+[[category.topic]]
+id = "transport.commuting_optimization"
+name_ru = "Оптимизация ежедневных поездок"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["ruuhka", "vaihto", "reitti", "myöhästyä", "työmatka"]
+
+[[category.topic]]
+id = "transport.car_maintenance"
+name_ru = "Обслуживание автомобиля и техосмотр"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["huolto", "katsastus", "korjaamo", "vakuutus", "rengas"]
+
+[[category.topic]]
+id = "transport.delay_and_rebooking"
+name_ru = "Задержки, пересадки и переоформление поездки"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["myöhästyä", "vaihto", "perua", "korvaava", "uudelleenvaraus"]
+
+[[category.topic]]
+id = "transport.disruption_compensation"
+name_ru = "Компенсации при отменах и задержках"
+cefr = "B2"
+modes = ["yki"]
+seed_lemmas = ["viivästys", "peruutus", "korvaus", "hakemus", "matkustajaoikeus"]
+
+[[category.topic]]
+id = "transport.mobility_policy"
+name_ru = "Обсуждение транспортной политики города"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["liikennepolitiikka", "päästö", "joukkoliikenne", "kehittää"]
+
+[[category.topic]]
+id = "transport.destination_and_itinerary"
+name_ru = "Выбор направления и план поездки"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["matkakohde", "nähtävyys", "reitti", "suunnitella", "opas"]
+
+[[category.topic]]
+id = "transport.accommodation_booking"
+name_ru = "Поиск и бронирование жилья в поездке"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["majoitus", "hotelli", "varata", "huone", "yöpyä"]
+
+[[category.topic]]
+id = "transport.hotel_services"
+name_ru = "Заселение и услуги гостиницы"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["vastaanotto", "sisäänkirjautua", "uloskirjautua", "avain", "aamiainen"]
+
+[[category.topic]]
+id = "transport.travel_insurance"
+name_ru = "Туристическая страховка"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["matkavakuutus", "korvata", "vahinko", "vakuutus", "vakuutusturva"]
+
+[[category.topic]]
+id = "transport.borders_and_customs"
+name_ru = "Граница, таможня и въезд в страну"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["raja", "tulli", "passi", "maahantulo", "tullata"]
+
+[[category.topic]]
+id = "transport.vehicle_rental"
+name_ru = "Аренда транспортного средства"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["vuokrata", "ajokortti", "polttoaine", "palauttaa", "vaurio"]
+
+[[category.topic]]
+id = "transport.lost_luggage_and_theft"
+name_ru = "Потеря багажа и кража в поездке"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["matkatavara", "kadota", "varastaa", "ilmoitus", "löytötavara"]
+
+[[category.topic]]
+id = "transport.work_and_study_visits"
+name_ru = "Рабочие и учебные поездки"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["työvierailu", "koulutustilaisuus", "edustaa", "ohjelma", "järjestäjä"]
+
+[[category.topic]]
+id = "transport.presenting_a_destination"
+name_ru = "Презентация места поездки и рекомендации"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["esitellä", "matkakohde", "suositella", "nähtävyys", "majoitus"]
+
+# =============================================================================
+# 6. Housing and home
+# =============================================================================
+
+[[category]]
+id = "housing"
+name_ru = "Жилье и дом"
+order = 6
+yki_area_fi = "Koti ja asuminen"
+
+[[category.topic]]
+id = "housing.rooms"
+name_ru = "Комнаты в доме"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["keittiö", "olohuone", "makuuhuone", "kylpyhuone", "eteinen"]
+
+[[category.topic]]
+id = "housing.furniture"
+name_ru = "Мебель"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["sänky", "pöytä", "tuoli", "sohva", "kaappi"]
+
+[[category.topic]]
+id = "housing.apartment_search"
+name_ru = "Поиск квартиры"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["vuokra", "asunto", "neliö", "ilmoitus", "hakea"]
+
+[[category.topic]]
+id = "housing.rental_contract"
+name_ru = "Договор аренды"
+cefr = "B1"
+modes = ["yki"]
+seed_lemmas = ["vuokrasopimus", "takuuvuokra", "irtisanomisaika", "vuokranantaja", "vuokralainen"]
+
+[[category.topic]]
+id = "housing.neighbours"
+name_ru = "Соседи и правила дома"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["naapuri", "taloyhtiö", "järjestyssääntö", "hiljaisuus", "sauna"]
+
+[[category.topic]]
+id = "housing.repairs"
+name_ru = "Ремонт и неполадки"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["remontti", "huolto", "vuoto", "rikkoutua", "korjata"]
+
+[[category.topic]]
+id = "housing.appliances"
+name_ru = "Бытовая техника"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["jääkaappi", "liesi", "pesukone", "astianpesukone", "mikro"]
+
+[[category.topic]]
+id = "housing.utilities"
+name_ru = "Коммунальные услуги"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["sähkö", "vesi", "lämmitys", "internet", "lasku"]
+
+[[category.topic]]
+id = "housing.moving"
+name_ru = "Переезд"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["muutto", "muuttaa", "laatikko", "kantaa", "osoitteenmuutos"]
+
+[[category.topic]]
+id = "housing.types_of_housing"
+name_ru = "Типы жилья"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kerrostalo", "rivitalo", "omakotitalo", "yksiö", "kaksio"]
+
+[[category.topic]]
+id = "housing.housing_company_meeting"
+name_ru = "Собрание жилищного товарищества"
+cefr = "B2"
+modes = ["yki"]
+seed_lemmas = ["yhtiökokous", "esityslista", "päätös", "pöytäkirja", "vastike"]
+
+[[category.topic]]
+id = "housing.tenant_landlord_communication"
+name_ru = "Коммуникация между арендатором и арендодателем"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["vuokranantaja", "vuokralainen", "ilmoittaa", "sopia", "viesti"]
+
+[[category.topic]]
+id = "housing.utility_contracts"
+name_ru = "Договоры на электричество, интернет и коммунальные услуги"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["sähkösopimus", "internetliittymä", "kulutus", "irtisanoa", "hinta"]
+
+[[category.topic]]
+id = "housing.home_insurance_claims"
+name_ru = "Страховые случаи в жилье"
+cefr = "B1"
+modes = ["yki"]
+seed_lemmas = ["kotivakuutus", "vahinko", "korvaus", "omavastuu", "ilmoittaa"]
+
+[[category.topic]]
+id = "housing.energy_efficiency"
+name_ru = "Энергоэффективность и расходы дома"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["energiatehokkuus", "kulutus", "investointi", "remontti", "säästö"]
+
+[[category.topic]]
+id = "housing.neighborhood_conflict_mediation"
+name_ru = "Соседские конфликты и их урегулирование"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["häiriö", "sovittelu", "yhteisö", "ratkaista", "valitus"]
+
+[[category.topic]]
+id = "housing.hometown_and_neighborhood"
+name_ru = "Место жительства и свой район"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kotipaikka", "asuinalue", "kaupunki", "maaseutu", "palvelu"]
+
+[[category.topic]]
+id = "housing.housing_safety"
+name_ru = "Безопасность жилья"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["turvallisuus", "palovaroitin", "lukko", "vahinko", "varautua"]
+
+[[category.topic]]
+id = "housing.housing_conditions_and_policy"
+name_ru = "Условия проживания и жилищная политика"
+cefr = "B2"
+modes = ["yki"]
+seed_lemmas = ["asuntopolitiikka", "asumistuki", "kohtuuhintainen", "kaavoitus", "vuokra-asunto"]
+
+# =============================================================================
+# 7. Health and body
+# =============================================================================
+
+[[category]]
+id = "health"
+name_ru = "Здоровье и благополучие"
+order = 7
+yki_area_fi = "Terveys ja hyvinvointi"
+
+[[category.topic]]
+id = "health.body_parts"
+name_ru = "Части тела"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["pää", "käsi", "jalka", "vatsa", "selkä", "silmä"]
+
+[[category.topic]]
+id = "health.symptoms"
+name_ru = "Симптомы и жалобы"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kipu", "kuume", "yskä", "nuha", "päänsärky"]
+seed_vector = ["minua särkee", "minulla on kuumetta", "olo on huono", "sattuu tähän"]
+
+[[category.topic]]
+id = "health.doctor_visit"
+name_ru = "Визит к врачу"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["lääkäri", "vastaanotto", "ajanvaraus", "terveyskeskus", "tutkia"]
+
+[[category.topic]]
+id = "health.emergency"
+name_ru = "Скорая помощь и экстренные случаи"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["hätänumero", "ambulanssi", "päivystys", "onnettomuus", "auttaa"]
+
+[[category.topic]]
+id = "health.medicine"
+name_ru = "Лекарства"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["lääke", "tabletti", "annos", "resepti", "sivuvaikutus"]
+
+[[category.topic]]
+id = "health.dentist"
+name_ru = "Стоматолог"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["hammaslääkäri", "hammas", "paikata", "hammassärky", "tarkastus"]
+
+[[category.topic]]
+id = "health.mental_health"
+name_ru = "Психическое здоровье"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["stressi", "ahdistus", "masennus", "unettomuus", "terapia"]
+
+[[category.topic]]
+id = "health.healthy_lifestyle"
+name_ru = "Здоровый образ жизни"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["liikunta", "ravinto", "uni", "hyvinvointi", "terveellinen"]
+
+[[category.topic]]
+id = "health.pregnancy_children"
+name_ru = "Беременность и детское здоровье"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["neuvola", "raskaus", "rokotus", "synnytys", "imetys"]
+
+[[category.topic]]
+id = "health.insurance"
+name_ru = "Медицинское страхование"
+cefr = "B1"
+modes = ["yki"]
+seed_lemmas = ["kela", "sairausvakuutus", "korvaus", "lähete", "asiakasmaksu"]
+
+[[category.topic]]
+id = "health.patient_rights"
+name_ru = "Права пациента и информированное согласие"
+cefr = "B2"
+modes = ["yki"]
+seed_lemmas = ["potilasoikeus", "suostumus", "hoitosuunnitelma", "toimenpide", "itsemääräämisoikeus"]
+
+[[category.topic]]
+id = "health.preventive_care"
+name_ru = "Профилактика и плановые проверки"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["ennaltaehkäisy", "tarkastus", "rokotus", "suositus", "seulonta"]
+
+[[category.topic]]
+id = "health.follow_up_care"
+name_ru = "Повторный прием и наблюдение после лечения"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["seuranta", "oire", "pahentua", "helpottaa", "kontrolli"]
+
+[[category.topic]]
+id = "health.stress_recovery"
+name_ru = "Восстановление после стресса и перегрузки"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["uupumus", "palautuminen", "kuormitus", "levätä", "rentoutua"]
+
+[[category.topic]]
+id = "health.chronic_condition_management"
+name_ru = "Управление хроническими состояниями"
+cefr = "B2"
+modes = ["yki"]
+seed_lemmas = ["krooninen", "hoitosuunnitelma", "seurata", "lääkitys", "omahoito"]
+
+[[category.topic]]
+id = "health.care_path_navigation"
+name_ru = "Навигация по системе медицинской помощи"
+cefr = "B2"
+modes = ["yki"]
+seed_lemmas = ["lähete", "erikoislääkäri", "jonotus", "hoitopolku", "ajanvaraus"]
+
+[[category.topic]]
+id = "health.rehabilitation_and_care_instructions"
+name_ru = "Реабилитация и инструкции по лечению"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kuntoutus", "annostus", "harjoitus", "noudattaa", "toipua"]
+
+# =============================================================================
+# 8. Work and education
+# =============================================================================
+
+[[category]]
+id = "work"
+name_ru = "Работа и учеба"
+order = 8
+yki_area_fi = "Työ"
+
+[[category.topic]]
+id = "work.job_search"
+name_ru = "Поиск работы"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["työpaikka", "hakea", "hakemus", "työhaastattelu", "ansioluettelo"]
+
+[[category.topic]]
+id = "work.professions"
+name_ru = "Профессии"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["opettaja", "lääkäri", "insinööri", "myyjä", "hoitaja", "kokki"]
+
+[[category.topic]]
+id = "work.workplace"
+name_ru = "На рабочем месте"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["toimisto", "työkaveri", "esimies", "kokous", "tauko"]
+
+[[category.topic]]
+id = "work.salary_and_contract"
+name_ru = "Зарплата и трудовой договор"
+cefr = "B1"
+modes = ["yki"]
+seed_lemmas = ["palkka", "työsopimus", "verotus", "ammattiliitto", "työehtosopimus"]
+
+[[category.topic]]
+id = "work.education_system"
+name_ru = "Система образования в Финляндии"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["koulu", "peruskoulu", "lukio", "ammattikoulu", "yliopisto"]
+
+[[category.topic]]
+id = "work.studying"
+name_ru = "Учёба"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["opiskella", "kurssi", "tentti", "luento", "kirjasto"]
+
+[[category.topic]]
+id = "work.finnish_courses"
+name_ru = "Курсы финского языка"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kielikurssi", "kotoutumiskoulutus", "opettaja", "läksyt", "koe"]
+
+[[category.topic]]
+id = "work.sick_leave"
+name_ru = "Больничный и отпуск"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["sairausloma", "loma", "vuosiloma", "ilmoittaa", "todistus"]
+
+[[category.topic]]
+id = "work.unemployment"
+name_ru = "Безработица и пособия"
+cefr = "B1"
+modes = ["yki"]
+seed_lemmas = ["työtön", "työttömyyspäiväraha", "työllisyyspalvelu", "hakemus", "ilmoittautua"]
+
+[[category.topic]]
+id = "work.skills_and_experience"
+name_ru = "Навыки и опыт"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kokemus", "taito", "osata", "koulutus", "todistus"]
+
+[[category.topic]]
+id = "work.negotiations_conflicts"
+name_ru = "Переговоры и рабочие конфликты"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["neuvotella", "kompromissi", "ristiriita", "palautekeskustelu", "ratkaista"]
+
+[[category.topic]]
+id = "work.performance_feedback"
+name_ru = "Обратная связь по работе и развитию"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["palaute", "tavoite", "kehitys", "vahvuus", "arviointi"]
+
+[[category.topic]]
+id = "work.job_interview_followup"
+name_ru = "Обсуждение интервью и следующих шагов"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["työhaastattelu", "vahvuus", "kokemus", "jatko", "palaute"]
+
+[[category.topic]]
+id = "work.project_coordination"
+name_ru = "Координация задач и проектной работы"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["projekti", "vastuu", "määräaika", "päivittää", "tehtävä"]
+
+[[category.topic]]
+id = "work.stakeholder_communication"
+name_ru = "Коммуникация со стейкхолдерами"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["sidosryhmä", "prioriteetti", "linjata", "raportoida", "viestintä"]
+
+[[category.topic]]
+id = "work.organizational_change"
+name_ru = "Изменения в организации и адаптация"
+cefr = "B2"
+modes = ["yki"]
+seed_lemmas = ["muutos", "vastarinta", "käyttöönotto", "viestiä", "sopeutua"]
+
+[[category.topic]]
+id = "work.daily_routine_and_hours"
+name_ru = "Рабочий день, смены и учет времени"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["työaika", "työvuoro", "tauko", "leimata", "työpäivä"]
+
+[[category.topic]]
+id = "work.workplace_language"
+name_ru = "Язык на работе и уточнение инструкций"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kielitaito", "ohje", "ymmärtää", "tarkentaa", "viesti"]
+
+[[category.topic]]
+id = "work.occupational_safety_and_ergonomics"
+name_ru = "Охрана труда и эргономика"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["työturvallisuus", "ergonomia", "suojavaruste", "tapaturma", "riski"]
+
+[[category.topic]]
+id = "work.career_development"
+name_ru = "Развитие карьеры и профессиональные цели"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["urakehitys", "uratoive", "kouluttautua", "edetä", "tavoite"]
+
+[[category.topic]]
+id = "work.trade_unions_and_benefits"
+name_ru = "Профсоюзы, коллективный договор и льготы"
+cefr = "B2"
+modes = ["yki"]
+seed_lemmas = ["ammattiliitto", "työehtosopimus", "työsuhde-etu", "luottamusmies", "neuvotella"]
+
+# =============================================================================
+# 9. Family and relationships
+# =============================================================================
+
+[[category]]
+id = "family"
+name_ru = "Семья и отношения"
+order = 9
+
+[[category.topic]]
+id = "family.family_members"
+name_ru = "Члены семьи"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["äiti", "isä", "veli", "sisko", "lapsi"]
+
+[[category.topic]]
+id = "family.extended_family"
+name_ru = "Дальние родственники"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["isoäiti", "isoisä", "täti", "setä", "serkku"]
+
+[[category.topic]]
+id = "family.marital_status"
+name_ru = "Семейное положение"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["avioliitto", "avoliitto", "ero", "leski", "naimaton"]
+seed_vector = ["naimisissa", "avoliitossa", "sinkku", "eronnut"]
+
+[[category.topic]]
+id = "family.children"
+name_ru = "Дети"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["vauva", "taapero", "lapsi", "poika", "tyttö"]
+
+[[category.topic]]
+id = "family.daycare"
+name_ru = "Детский сад"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["päiväkoti", "hoitaja", "hakea", "tuoda", "leikkiä"]
+
+[[category.topic]]
+id = "family.school_life"
+name_ru = "Школьная жизнь ребёнка"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["koulu", "oppilas", "vanhempainilta", "poissaolo", "arvosana"]
+
+[[category.topic]]
+id = "family.relationships"
+name_ru = "Отношения"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["tyttöystävä", "poikaystävä", "rakastaa", "seurustella", "parisuhde"]
+
+[[category.topic]]
+id = "family.celebrations"
+name_ru = "Семейные праздники"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["syntymäpäivä", "joulu", "häät", "juhlat", "lahja"]
+
+[[category.topic]]
+id = "family.ages"
+name_ru = "Возраст"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["ikä", "vuotias", "nuori", "vanha", "aikuinen"]
+
+[[category.topic]]
+id = "family.describing_people"
+name_ru = "Описание внешности и характера"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["pitkä", "lyhyt", "kiltti", "hauska", "rauhallinen"]
+
+[[category.topic]]
+id = "family.parenting_values"
+name_ru = "Воспитательные подходы и семейные ценности"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kasvatus", "arvot", "vuorovaikutus", "raja", "vastuullisuus"]
+
+[[category.topic]]
+id = "family.intergenerational_dialogue"
+name_ru = "Диалог между поколениями"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["sukupolvi", "arvot", "keskustella", "ymmärtää", "perinne"]
+
+[[category.topic]]
+id = "family.school_parent_cooperation"
+name_ru = "Сотрудничество семьи и школы"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["vanhempainilta", "oppiminen", "tuki", "yhteistyö", "opettaja"]
+
+[[category.topic]]
+id = "family.family_conflict_resolution"
+name_ru = "Разрешение семейных конфликтов"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["ristiriita", "sovitella", "kompromissi", "raja", "kuunnella"]
+
+[[category.topic]]
+id = "family.caregiving_responsibilities"
+name_ru = "Забота о близких и распределение обязанностей"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["omaishoito", "vastuu", "jaksaminen", "järjestää", "hoiva"]
+
+# =============================================================================
+# 10. Hobbies and free time
+# =============================================================================
+
+[[category]]
+id = "hobbies"
+name_ru = "Культура, хобби и свободное время"
+order = 10
+yki_area_fi = "Kulttuuri"
+
+[[category.topic]]
+id = "hobbies.sports"
+name_ru = "Спорт"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["urheilu", "juosta", "uida", "jalkapallo", "jääkiekko"]
+
+[[category.topic]]
+id = "hobbies.outdoor_activities"
+name_ru = "Активности на природе"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["retkeily", "kalastus", "marjastus", "sienestys", "patikointi"]
+
+[[category.topic]]
+id = "hobbies.gym_fitness"
+name_ru = "Тренажёрный зал и фитнес"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kuntosali", "harjoitella", "jooga", "juoksulenkki", "venyttely"]
+
+[[category.topic]]
+id = "hobbies.music"
+name_ru = "Музыка"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["musiikki", "soittaa", "laulaa", "konsertti", "kitara"]
+
+[[category.topic]]
+id = "hobbies.reading"
+name_ru = "Чтение"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["lukea", "kirja", "lehti", "kirjasto", "romaani"]
+
+[[category.topic]]
+id = "hobbies.movies_tv"
+name_ru = "Кино и телевидение"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["elokuva", "teatteri", "katsoa", "näyttelijä", "sarja"]
+
+[[category.topic]]
+id = "hobbies.games"
+name_ru = "Игры"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["peli", "pelata", "lautapeli", "videopeli", "voittaa"]
+
+[[category.topic]]
+id = "hobbies.crafts"
+name_ru = "Рукоделие и творчество"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["käsityö", "neuloa", "piirtää", "maalata", "ommella"]
+
+[[category.topic]]
+id = "hobbies.winter_activities"
+name_ru = "Зимние развлечения"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["hiihto", "luistelu", "laskettelu", "lumi", "pulkkamäki"]
+
+[[category.topic]]
+id = "hobbies.summer_activities"
+name_ru = "Летние развлечения"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["uimaranta", "mökki", "grillata", "aurinko", "puutarha"]
+
+[[category.topic]]
+id = "hobbies.arts_critique"
+name_ru = "Обсуждение искусства и культурных событий"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["taidenäyttely", "arvostelu", "teema", "tulkita", "vaikutelma"]
+
+[[category.topic]]
+id = "hobbies.community_clubs"
+name_ru = "Клубы по интересам и сообщества"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kerho", "jäsenyys", "harjoitella", "osallistua", "yhdistys"]
+
+[[category.topic]]
+id = "hobbies.creative_projects"
+name_ru = "Творческие проекты и хобби-планы"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["luovuus", "projekti", "suunnitella", "toteuttaa", "inspiraatio"]
+
+[[category.topic]]
+id = "hobbies.media_discussion"
+name_ru = "Обсуждение фильмов, книг и медиа"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["analysoida", "teema", "näkökulma", "kritiikki", "suositella"]
+
+[[category.topic]]
+id = "hobbies.event_organization"
+name_ru = "Организация мероприятий и встреч"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["järjestää", "budjetti", "aikataulu", "vapaaehtoinen", "tapahtuma"]
+
+[[category.topic]]
+id = "hobbies.cultural_events"
+name_ru = "Культурные мероприятия: концерты и выставки"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kulttuuritapahtuma", "konsertti", "näyttely", "esitys", "lippu"]
+
+[[category.topic]]
+id = "hobbies.theatre_and_museums"
+name_ru = "Театр и музеи"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["teatteri", "museo", "näyttely", "näytelmä", "näyttelijä"]
+
+[[category.topic]]
+id = "hobbies.finnish_traditions"
+name_ru = "Финские традиции и национальные праздники"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["perinne", "juhannus", "joulu", "sauna", "juhlia"]
+
+[[category.topic]]
+id = "hobbies.popular_culture_and_advertising"
+name_ru = "Популярная культура, медиа и реклама"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["populaarikulttuuri", "mainos", "media", "vaikuttaja", "yleisö"]
+
+[[category.topic]]
+id = "hobbies.religions_and_worldviews"
+name_ru = "Религии и мировоззрения"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["uskonto", "maailmankatsomus", "vakaumus", "moninaisuus", "perinne"]
+
+[[category.topic]]
+id = "hobbies.cultural_heritage"
+name_ru = "Культурное наследие и его сохранение"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kulttuuriperintö", "historia", "suojella", "identiteetti", "sukupolvi"]
+
+# =============================================================================
+# 11. Weather and nature
+# =============================================================================
+
+[[category]]
+id = "weather"
+name_ru = "Окружающая среда, погода и природа"
+order = 11
+yki_area_fi = "Ympäristö"
+
+[[category.topic]]
+id = "weather.basic_weather"
+name_ru = "Основная погода"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["sää", "lämmin", "kylmä", "aurinko", "sade"]
+
+[[category.topic]]
+id = "weather.temperature"
+name_ru = "Температура"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["aste", "pakkanen", "lämpötila", "plus", "miinus"]
+
+[[category.topic]]
+id = "weather.seasons"
+name_ru = "Времена года"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kevät", "kesä", "syksy", "talvi", "vuodenaika"]
+
+[[category.topic]]
+id = "weather.winter_weather"
+name_ru = "Зимняя погода"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["lumi", "jää", "liukas", "pimeä", "tuisku"]
+
+[[category.topic]]
+id = "weather.summer_weather"
+name_ru = "Летняя погода"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["helteinen", "ukkonen", "sateenkaari", "tuuli", "yötön"]
+
+[[category.topic]]
+id = "weather.forecast"
+name_ru = "Прогноз погоды"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["sääennuste", "pilvi", "selkeä", "sateinen", "tuulinen"]
+
+[[category.topic]]
+id = "weather.nature"
+name_ru = "Природа"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["metsä", "järvi", "meri", "vuori", "puu"]
+
+[[category.topic]]
+id = "weather.animals"
+name_ru = "Животные"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["karhu", "hirvi", "jänis", "kettu", "lintu"]
+
+[[category.topic]]
+id = "weather.climate_talk"
+name_ru = "Разговоры о погоде"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["tänään", "huomenna", "ennuste", "pukeutua", "ulkona"]
+
+[[category.topic]]
+id = "weather.everymans_rights"
+name_ru = "Право каждого (jokamiehenoikeus)"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["jokamiehenoikeus", "poimia", "telttailla", "luonto", "roskaaminen"]
+
+[[category.topic]]
+id = "weather.climate_policy"
+name_ru = "Климатическая политика и устойчивое развитие"
+cefr = "B2"
+modes = ["yki"]
+seed_lemmas = ["ilmastopolitiikka", "päästövähennys", "sopeutuminen", "kestävyys", "energiaratkaisu"]
+
+[[category.topic]]
+id = "weather.severe_weather_preparedness"
+name_ru = "Подготовка к экстремальной погоде"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["myrsky", "varautua", "hälytys", "turvallisuus", "varoitus"]
+
+[[category.topic]]
+id = "weather.outdoor_safety_planning"
+name_ru = "Планирование активности на улице и безопасность"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["liukkaus", "varuste", "ennakoida", "reititys", "turvallisuus"]
+
+[[category.topic]]
+id = "weather.environmental_impacts"
+name_ru = "Влияние погоды на среду и быт"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["ympäristövaikutus", "sopeutua", "riskialue", "ennuste", "tulva"]
+
+[[category.topic]]
+id = "weather.climate_public_discourse"
+name_ru = "Публичная дискуссия о климате"
+cefr = "B2"
+modes = ["yki"]
+seed_lemmas = ["ilmastokeskustelu", "toimenpide", "politiikka", "perustella", "kansalainen"]
+
+[[category.topic]]
+id = "weather.plants_and_forests"
+name_ru = "Растения, деревья и лес"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kasvi", "puu", "kukka", "metsä", "kasvaa"]
+
+[[category.topic]]
+id = "weather.recycling_and_sorting"
+name_ru = "Переработка отходов и сортировка"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kierrättää", "lajitella", "jäte", "biojäte", "keräys"]
+
+[[category.topic]]
+id = "weather.natural_resources"
+name_ru = "Природные ресурсы и их использование"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["luonnonvara", "metsä", "vesi", "energia", "hyödyntää"]
+
+[[category.topic]]
+id = "weather.ecological_choices"
+name_ru = "Экологичный выбор в повседневной жизни"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["ekologinen", "kulutus", "säästää", "uusiutuva", "hiilijalanjälki"]
+
+[[category.topic]]
+id = "weather.agriculture"
+name_ru = "Сельское хозяйство и животноводство"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["maatalous", "maanviljely", "karjanhoito", "sato", "maatila"]
+
+[[category.topic]]
+id = "weather.nature_conservation_and_biodiversity"
+name_ru = "Охрана природы и биоразнообразие"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["luonnonsuojelu", "biodiversiteetti", "laji", "elinympäristö", "uhanalainen"]
+
+[[category.topic]]
+id = "weather.natural_disasters"
+name_ru = "Стихийные бедствия и готовность к ним"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["luonnonkatastrofi", "tulva", "metsäpalo", "myrsky", "varautua"]
+
+# =============================================================================
+# 12. Official matters
+# =============================================================================
+
+[[category]]
+id = "official"
+name_ru = "Общество и официальные дела"
+order = 12
+yki_area_fi = "Yhteiskunta"
+
+[[category.topic]]
+id = "official.residence_permit"
+name_ru = "Вид на жительство"
+cefr = "A2"
+modes = ["yki"]
+seed_lemmas = ["oleskelulupa", "hakemus", "liite", "jatkaa", "migri"]
+
+[[category.topic]]
+id = "official.registration"
+name_ru = "Базовая регистрация и личные данные"
+cefr = "A2"
+modes = ["yki"]
+seed_lemmas = ["henkilötunnus", "kotikunta", "osoite", "rekisteröityä", "todistus"]
+
+[[category.topic]]
+id = "official.kela"
+name_ru = "Kela и социальные пособия"
+cefr = "B1"
+modes = ["yki"]
+seed_lemmas = ["kela", "tuki", "hakemus", "asumistuki", "toimeentulotuki"]
+
+[[category.topic]]
+id = "official.tax"
+name_ru = "Налоги"
+cefr = "B1"
+modes = ["yki"]
+seed_lemmas = ["vero", "veroilmoitus", "verokortti", "verotus", "tulovero"]
+
+[[category.topic]]
+id = "official.forms"
+name_ru = "Заполнение бланков"
+cefr = "A2"
+modes = ["yki"]
+seed_lemmas = ["lomake", "täyttää", "allekirjoitus", "päivämäärä", "liite"]
+seed_vector = ["täytä lomake", "allekirjoita tähän", "liitä mukaan", "henkilötiedot"]
+
+[[category.topic]]
+id = "official.post_office"
+name_ru = "Почта"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["posti", "kirje", "paketti", "postimaksu", "lähettää"]
+
+[[category.topic]]
+id = "official.police"
+name_ru = "Полиция"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["poliisi", "ilmoitus", "rikosilmoitus", "passi", "henkilöllisyys"]
+
+[[category.topic]]
+id = "official.integration"
+name_ru = "Интеграция (kotoutuminen)"
+cefr = "B1"
+modes = ["yki"]
+seed_lemmas = ["kotoutuminen", "kotoutumissuunnitelma", "kotouttaminen", "oikeus", "velvollisuus"]
+
+[[category.topic]]
+id = "official.voting"
+name_ru = "Выборы и голосование"
+cefr = "B1"
+modes = ["yki"]
+seed_lemmas = ["vaalit", "äänestää", "ehdokas", "äänestyspaikka", "äänioikeus"]
+
+[[category.topic]]
+id = "official.library_services"
+name_ru = "Библиотечные услуги"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kirjasto", "kirjastokortti", "lainata", "palauttaa", "varaus"]
+
+[[category.topic]]
+id = "official.yki_exam"
+name_ru = "Запись и базовая информация об экзамене YKI"
+cefr = "A2"
+modes = ["yki"]
+seed_lemmas = ["kielitutkinto", "ilmoittautua", "koepäivä", "maksu", "todistus"]
+
+[[category.topic]]
+id = "official.appeals_and_decisions"
+name_ru = "Обжалование решений и официальная переписка"
+cefr = "B2"
+modes = ["yki"]
+seed_lemmas = ["valitus", "oikaisuvaatimus", "päätös", "perustelu", "määräaika"]
+
+[[category.topic]]
+id = "official.social_service_navigation"
+name_ru = "Навигация по социальным и муниципальным сервисам"
+cefr = "B1"
+modes = ["yki"]
+seed_lemmas = ["sosiaalipalvelu", "neuvonta", "hakemus", "oikeus", "palvelupiste"]
+
+[[category.topic]]
+id = "official.registration_records_and_certificates"
+name_ru = "Регистрационные данные, справки и выписки"
+cefr = "B1"
+modes = ["yki"]
+seed_lemmas = ["väestötieto", "muuttoilmoitus", "rekisteri", "todistus", "kotikunta"]
+
+[[category.topic]]
+id = "official.digital_identity_services"
+name_ru = "Цифровая идентификация и e-government"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["tunnistautuminen", "vahvistaa", "verkkoasiointi", "tunnus", "palvelu"]
+seed_vector = ["suomi.fi", "vahva tunnistautuminen", "pankkitunnus", "mobiilivarmenne"]
+
+[[category.topic]]
+id = "official.yki_exam_preparation"
+name_ru = "Подготовка к экзамену YKI и типы заданий"
+cefr = "B1"
+modes = ["yki"]
+seed_lemmas = ["kielitutkinto", "tehtävätyyppi", "arviointi", "suoritus", "harjoitella"]
+
+[[category.topic]]
+id = "official.legal_notice_response"
+name_ru = "Реакция на официальные решения и уведомления"
+cefr = "B2"
+modes = ["yki"]
+seed_lemmas = ["päätös", "määräaika", "oikaisuvaatimus", "liite", "vastaus"]
+
+[[category.topic]]
+id = "official.municipal_participation"
+name_ru = "Участие в муниципальных обсуждениях"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kuntalaisaloite", "kuuleminen", "lausunto", "vaikuttaa", "osallistua"]
+
+[[category.topic]]
+id = "official.finland_basic_facts"
+name_ru = "Основные сведения о Финляндии"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["maa", "pääkaupunki", "kunta", "kieli", "asukas"]
+
+[[category.topic]]
+id = "official.population_and_regions"
+name_ru = "Население и регионы страны"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["väestö", "alue", "kunta", "kaupunki", "maaseutu"]
+
+[[category.topic]]
+id = "official.languages_in_finland"
+name_ru = "Языки Финляндии и двуязычие"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["suomi", "ruotsi", "saame", "äidinkieli", "kaksikielinen"]
+
+[[category.topic]]
+id = "official.political_system"
+name_ru = "Политическая система и принятие решений"
+cefr = "B1"
+modes = ["yki"]
+seed_lemmas = ["eduskunta", "hallitus", "presidentti", "kunta", "päätöksenteko"]
+
+[[category.topic]]
+id = "official.history_and_society"
+name_ru = "История страны и ее влияние на общество"
+cefr = "B1"
+modes = ["yki"]
+seed_lemmas = ["historia", "itsenäisyys", "muutos", "sukupolvi", "vaikutus"]
+
+[[category.topic]]
+id = "official.crime_and_public_safety"
+name_ru = "Преступления, пострадавшие и общественная безопасность"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["rikos", "turvallisuus", "poliisi", "ilmoittaa", "uhri"]
+
+[[category.topic]]
+id = "official.economy_and_public_finance"
+name_ru = "Экономика и государственные финансы"
+cefr = "B2"
+modes = ["yki"]
+seed_lemmas = ["talous", "elinkeino", "julkinen", "kulutus", "budjetti"]
+
+[[category.topic]]
+id = "official.eu_and_globalization"
+name_ru = "Европейский союз и глобализация"
+cefr = "B2"
+modes = ["yki"]
+seed_lemmas = ["eurooppalainen", "globalisaatio", "kansainvälinen", "jäsenyys", "yhteistyö"]
+
+[[category.topic]]
+id = "official.justice_and_human_rights"
+name_ru = "Правовая система и права человека"
+cefr = "B2"
+modes = ["yki"]
+seed_lemmas = ["oikeuslaitos", "lainsäädäntö", "ihmisoikeus", "oikeusturva", "laki"]
+
+[[category.topic]]
+id = "official.equality_and_minorities"
+name_ru = "Равенство, меньшинства и дискриминация"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["tasa-arvo", "yhdenvertaisuus", "vähemmistö", "syrjintä", "oikeus"]
+
+[[category.topic]]
+id = "official.technology_and_society"
+name_ru = "Технологии и их влияние на общество"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["teknologia", "digitalisaatio", "tekoäly", "yksityisyys", "vaikutus"]
+
+# =============================================================================
+# 13. Numbers, time, and dates
+# =============================================================================
+
+[[category]]
+id = "numbers"
+name_ru = "Числа, время, даты"
+order = 13
+
+[[category.topic]]
+id = "numbers.basic_numbers"
+name_ru = "Основные числа"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["yksi", "kaksi", "kolme", "kymmenen", "sata"]
+
+[[category.topic]]
+id = "numbers.ordinal_numbers"
+name_ru = "Порядковые числительные"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["ensimmäinen", "toinen", "kolmas", "viimeinen", "seuraava"]
+
+[[category.topic]]
+id = "numbers.telling_time"
+name_ru = "Время (который час?)"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kello", "tunti", "minuutti", "puoli", "vartti"]
+
+[[category.topic]]
+id = "numbers.days_months"
+name_ru = "Дни недели и месяцы"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["maanantai", "tammikuu", "helmikuu", "kuukausi", "viikko"]
+
+[[category.topic]]
+id = "numbers.dates"
+name_ru = "Даты и календарь"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["päivämäärä", "vuosi", "tänään", "huomenna", "eilen"]
+
+[[category.topic]]
+id = "numbers.appointments"
+name_ru = "Назначение встречи"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["ajanvaraus", "varata", "perua", "siirtää", "kalenteri"]
+
+[[category.topic]]
+id = "numbers.frequency"
+name_ru = "Частота и регулярность"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["aina", "usein", "joskus", "harvoin", "päivittäin"]
+
+[[category.topic]]
+id = "numbers.duration"
+name_ru = "Длительность"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kestää", "minuutti", "tunti", "päivä", "viikko"]
+
+[[category.topic]]
+id = "numbers.phone_numbers"
+name_ru = "Номера телефонов и адреса"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["numero", "puhelinnumero", "osoite", "postinumero", "katuosoite"]
+
+[[category.topic]]
+id = "numbers.holidays"
+name_ru = "Праздники и важные даты"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["joulu", "juhannus", "vappu", "itsenäisyyspäivä", "pääsiäinen"]
+
+[[category.topic]]
+id = "numbers.statistics_interpretation"
+name_ru = "Интерпретация статистики и графиков"
+cefr = "B2"
+modes = ["yki"]
+seed_lemmas = ["tilasto", "prosenttiosuus", "keskiarvo", "trendi", "vaihtelu"]
+
+[[category.topic]]
+id = "numbers.budget_planning"
+name_ru = "Личный бюджет и планирование расходов"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["budjetti", "säästää", "kuluerä", "tasapaino", "tulo"]
+
+[[category.topic]]
+id = "numbers.deadline_coordination"
+name_ru = "Согласование сроков и встреч"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["määräaika", "siirtää", "sopia", "kalenteri", "ehdottaa"]
+
+[[category.topic]]
+id = "numbers.data_trends_discussion"
+name_ru = "Обсуждение тенденций в данных"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["tilastotieto", "trendi", "vaihtelu", "arvioida", "kehitys"]
+
+[[category.topic]]
+id = "numbers.probability_risk_reasoning"
+name_ru = "Оценка вероятностей и рисков"
+cefr = "B2"
+modes = ["yki"]
+seed_lemmas = ["todennäköisyys", "riski", "ennuste", "arvio", "varautua"]
+
+# =============================================================================
+# 14. Emotions and opinions
+# =============================================================================
+
+[[category]]
+id = "emotions"
+name_ru = "Эмоции и мнения"
+order = 14
+
+[[category.topic]]
+id = "emotions.basic_feelings"
+name_ru = "Основные чувства"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["iloinen", "surullinen", "vihainen", "väsynyt", "onnellinen"]
+
+[[category.topic]]
+id = "emotions.likes_dislikes"
+name_ru = "Нравится и не нравится"
+cefr = "A1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["tykätä", "pitää", "rakastaa", "vihata", "inhota"]
+
+[[category.topic]]
+id = "emotions.opinions"
+name_ru = "Выражение мнения"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["mielestä", "luulla", "ajatella", "uskoa", "tuntua"]
+
+[[category.topic]]
+id = "emotions.agreement"
+name_ru = "Согласие и несогласие"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["mielipide", "sopia", "eri", "tietysti", "totta"]
+
+[[category.topic]]
+id = "emotions.surprise"
+name_ru = "Удивление и восклицания"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["ihmetellä", "yllättävä", "uskomaton", "mahtava", "kauhea"]
+
+[[category.topic]]
+id = "emotions.worry_fear"
+name_ru = "Беспокойство и страх"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["pelätä", "huolestua", "jännittää", "pelko", "hermostunut"]
+
+[[category.topic]]
+id = "emotions.gratitude"
+name_ru = "Благодарность и извинения"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kiittää", "kiitollinen", "pahoitella", "anteeksi", "arvostaa"]
+
+[[category.topic]]
+id = "emotions.wishes_hopes"
+name_ru = "Пожелания и надежды"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["toivoa", "haaveilla", "haluta", "toive", "unelma"]
+
+[[category.topic]]
+id = "emotions.compliments"
+name_ru = "Комплименты"
+cefr = "A2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["kaunis", "hieno", "upea", "taitava", "kehua"]
+
+[[category.topic]]
+id = "emotions.arguing"
+name_ru = "Обсуждение и спор"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["väittää", "perustella", "syy", "mielipide", "keskustella"]
+
+[[category.topic]]
+id = "emotions.nuanced_argumentation"
+name_ru = "Нюансированная аргументация"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["näkökulma", "vastaväite", "johtopäätös", "perustelu", "sävy"]
+[[category.topic]]
+id = "emotions.constructive_feedback"
+name_ru = "Конструктивная обратная связь в диалоге"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["palaute", "reagoida", "täsmentää", "kiittää", "ehdottaa"]
+
+[[category.topic]]
+id = "emotions.boundaries_assertiveness"
+name_ru = "Личные границы и уверенное общение"
+cefr = "B1"
+modes = ["yki", "real_life"]
+seed_lemmas = ["raja", "jämäkkä", "kunnioittaa", "kieltäytyä", "ilmaista"]
+
+[[category.topic]]
+id = "emotions.persuasion_strategies"
+name_ru = "Стратегии убеждения и аргументации"
+cefr = "B2"
+modes = ["yki", "real_life"]
+seed_lemmas = ["vakuuttaa", "vaikuttaa", "strategia", "retoriikka", "myöntää"]
+
+[[category.topic]]
+id = "emotions.public_debate_tone"
+name_ru = "Тон публичной дискуссии и несогласия"
+cefr = "B2"
+modes = ["yki"]
+seed_lemmas = ["väittely", "asiallinen", "kärjistää", "sovitella", "julkinen"]

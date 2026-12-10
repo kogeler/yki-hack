@@ -1,0 +1,32 @@
+---
+- name: Deploy YKI Hack
+  hosts: yki_servers
+  become: true
+  pre_tasks:
+    - name: Load local dotenv lines
+      ansible.builtin.set_fact:
+        _yki_hack_dotenv_lines: >-
+          {{ lookup('ansible.builtin.file', playbook_dir ~ '/../.env').splitlines() }}
+      no_log: true
+
+    - name: Initialize role environment from dotenv
+      ansible.builtin.set_fact:
+        yki_hack_environment: {}
+      no_log: true
+
+    - name: Parse active YKI settings from dotenv
+      ansible.builtin.set_fact:
+        yki_hack_environment: >-
+          {{
+            yki_hack_environment
+            | combine({item.split('=', 1)[0]: item.split('=', 1)[1]})
+          }}
+      loop: "{{ _yki_hack_dotenv_lines }}"
+      when:
+        - item | trim | length > 0
+        - not item.lstrip().startswith('#')
+        - "'=' in item"
+        - item.split('=', 1)[0].startswith('YKI_')
+      no_log: true
+  roles:
+    - role: yki_hack

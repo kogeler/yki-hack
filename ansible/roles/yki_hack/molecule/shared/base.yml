@@ -1,0 +1,25 @@
+---
+# Role-scoped Molecule base config. It is injected by molecule/Makefile.
+dependency:
+  name: galaxy
+
+verifier:
+  name: ansible
+
+provisioner:
+  name: ansible
+  options:
+    D: true
+  inventory:
+    host_vars:
+      molecule-yki-hack:
+        mp_driver: podman
+
+ansible:
+  cfg:
+    defaults:
+      callbacks_enabled: ansible.posix.profile_tasks
+  playbooks:
+    prepare: ../shared/prepare.yml
+    converge: ../shared/converge.yml
+    verify: ../shared/verify.yml

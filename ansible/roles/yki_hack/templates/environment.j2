@@ -1,0 +1,4 @@
+{% for item in _yki_hack_effective_environment | dict2items | sort(attribute='key') %}
+{{ item.key }}={{ item.value }}
+{% endfor %}
+

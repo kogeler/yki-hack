@@ -1,0 +1,67 @@
+[Unit]
+Description=Podman container-{{ _yki_hack_container_name }}.service
+Wants=network-online.target
+After=network-online.target
+RequiresMountsFor={{ yki_hack_install_dir }} %t/containers
+
+[Service]
+Environment=PODMAN_SYSTEMD_UNIT=%n
+Type=notify
+NotifyAccess=all
+Restart=on-failure
+RestartSec={{ yki_hack_restart_sec }}
+TimeoutStartSec=900
+TimeoutStopSec=70
+Delegate=yes
+KillMode=mixed
+ExecStartPre=/bin/rm \
+        -f %t/%n.ctr-id
+ExecStart=/usr/bin/podman container run \
+        --cidfile=%t/%n.ctr-id \
+        --cgroups=split \
+        --sdnotify=conmon \
+        --replace \
+        --name {{ _yki_hack_container_name }} \
+        --log-driver={{ yki_hack_log_driver }} \
+        --pull=never \
+{% if yki_hack_read_only_rootfs %}
+        --read-only \
+{% endif %}
+        --security-opt=no-new-privileges \
+{% if yki_hack_apparmor_profile %}
+        --security-opt=apparmor={{ yki_hack_apparmor_profile }} \
+{% endif %}
+        --cap-drop=ALL \
+        --tmpfs /run:rw,nosuid,nodev,size=16m \
+        --tmpfs /tmp:rw,nosuid,nodev,size=256m \
+        --env-file {{ _yki_hack_environment_file }} \
+        --volume {{ _yki_hack_app_dir }}:/app:ro{% if yki_hack_selinux_relabel %},Z{% endif %} \
+        --volume {{ _yki_hack_data_dir }}:/app/data:rw{% if yki_hack_selinux_relabel %},Z{% endif %} \
+{% if yki_hack_google_service_account_key_src | length > 0 %}
+        --volume {{ _yki_hack_google_service_account_key_path }}:/run/secrets/google-service-account.json:ro{% if yki_hack_selinux_relabel %},Z{% endif %} \
+{% endif %}
+{% if _yki_hack_codex_home_enabled | bool %}
+        --volume {{ _yki_hack_codex_home_dir }}:{{ _yki_hack_codex_home_container_dir }}:rw{% if yki_hack_selinux_relabel %},Z{% endif %} \
+{% endif %}
+{% for volume in yki_hack_extra_volumes %}
+        --volume {{ volume }} \
+{% endfor %}
+{% for arg in yki_hack_extra_args %}
+        {{ arg }} \
+{% endfor %}
+{% if yki_hack_container_command | length > 0 %}
+        {{ _yki_hack_runtime_image_ref }} \
+        {{ yki_hack_container_command | map('quote') | join(' ') }}
+{% else %}
+        {{ _yki_hack_runtime_image_ref }}
+{% endif %}
+ExecStop=/usr/bin/podman stop \
+        --ignore -t 10 \
+        --cidfile=%t/%n.ctr-id
+ExecStopPost=/usr/bin/podman rm \
+        -f \
+        --ignore -t 10 \
+        --cidfile=%t/%n.ctr-id
+
+[Install]
+WantedBy=multi-user.target

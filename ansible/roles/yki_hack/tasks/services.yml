@@ -1,0 +1,15 @@
+---
+# SPDX-License-Identifier: Apache-2.0
+
+- name: yki-hack | services | flush handlers
+  ansible.builtin.meta: flush_handlers
+
+- name: yki-hack | services | start service
+  ansible.builtin.systemd:
+    name: "{{ _yki_hack_systemd_unit }}"
+    state: started
+    enabled: true
+    daemon_reload: true
+  when: >-
+    not ansible_check_mode or
+    (_yki_hack_systemd_unit_existed_before_config | default(false))

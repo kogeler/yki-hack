@@ -1,0 +1,16 @@
+---
+# SPDX-License-Identifier: Apache-2.0
+
+_yki_hack_app_dir: "{{ yki_hack_install_dir }}/app"
+_yki_hack_data_dir: "{{ yki_hack_install_dir }}/data"
+_yki_hack_runtime_dir: "{{ yki_hack_install_dir }}/runtime"
+_yki_hack_secrets_dir: "{{ yki_hack_install_dir }}/secrets"
+_yki_hack_codex_home_dir: "{{ _yki_hack_data_dir }}/codex"
+_yki_hack_environment_file: "{{ _yki_hack_runtime_dir }}/environment"
+_yki_hack_container_name: yki-hack
+_yki_hack_systemd_unit: podman-yki-hack.service
+_yki_hack_systemd_unit_path: "/etc/systemd/system/{{ _yki_hack_systemd_unit }}"
+_yki_hack_google_service_account_key_path: >-
+  {{ _yki_hack_secrets_dir }}/google-service-account.json
+_yki_hack_codex_home_container_dir: /var/lib/yki-codex
+_yki_hack_codex_home_enabled: "{{ yki_hack_codex_credentials_dir | length > 0 }}"

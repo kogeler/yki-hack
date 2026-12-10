@@ -1,0 +1,17 @@
+FROM {{ yki_hack_python_image }}:{{ yki_hack_python_image_tag }}
+
+COPY app/requirements.txt /tmp/requirements.txt
+
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends ca-certificates libgcc-s1 libstdc++6 \
+    && python -m pip install \
+        --disable-pip-version-check \
+        --no-cache-dir \
+        --requirement /tmp/requirements.txt \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /app/data /run/secrets /var/lib/yki-codex \
+    && touch /run/secrets/google-service-account.json
+
+WORKDIR /app
+ENV PYTHONPATH=/app/src
+CMD ["python", "-m", "yki"]

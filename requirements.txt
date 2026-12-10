@@ -1,0 +1,15 @@
+# Runtime dependencies for the deployment image. Keep this list byte-for-byte
+# aligned with [project].dependencies in pyproject.toml; transitive versions are
+# resolved by pip during the content-addressed image build.
+python-telegram-bot[ext]>=22.8
+openai>=3.3.1
+openai-codex==0.147.0
+google-genai>=2.19.0
+google-cloud-storage>=3.13.1
+google-auth>=2.56.3
+requests>=2.34.2
+aiosqlite>=0.22.1
+httpx>=0.28.1
+pydantic>=2.13.4
+pydantic-settings>=2.15.0
+PyYAML>=6.0.3

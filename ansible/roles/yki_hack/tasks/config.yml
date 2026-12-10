@@ -1,0 +1,123 @@
+---
+# SPDX-License-Identifier: Apache-2.0
+
+- name: yki-hack | config | inspect check-mode configuration paths
+  ansible.builtin.stat:
+    path: "{{ item }}"
+  loop:
+    - "{{ _yki_hack_secrets_dir }}"
+    - "{{ _yki_hack_runtime_dir }}"
+    - "{{ _yki_hack_systemd_unit_path }}"
+    - "{{ _yki_hack_codex_home_dir }}"
+  register: _yki_hack_check_configuration_path_stats
+  loop_control:
+    label: "{{ item }}"
+  when: ansible_check_mode
+
+- name: yki-hack | config | retain existing systemd unit state for check mode
+  ansible.builtin.set_fact:
+    _yki_hack_systemd_unit_existed_before_config: >-
+      {{ _yki_hack_check_configuration_path_stats.results[2].stat.exists }}
+  when: ansible_check_mode
+
+- name: yki-hack | config | install Google service account key
+  ansible.builtin.copy:
+    src: "{{ yki_hack_google_service_account_key_src }}"
+    dest: "{{ _yki_hack_google_service_account_key_path }}"
+    owner: root
+    group: root
+    mode: "0600"
+  when:
+    - yki_hack_google_service_account_key_src | length > 0
+    - >-
+      not ansible_check_mode or
+      (
+        _yki_hack_check_configuration_path_stats.results[0].stat.isdir
+        | default(false)
+      )
+  no_log: true
+  notify: yki-hack | handlers | restart service
+
+- name: yki-hack | config | remove unmanaged Google service account key
+  ansible.builtin.file:
+    path: "{{ _yki_hack_google_service_account_key_path }}"
+    state: absent
+  when: yki_hack_google_service_account_key_src | length == 0
+  notify: yki-hack | handlers | restart service
+
+- name: yki-hack | config | ensure writable Codex home
+  ansible.builtin.file:
+    path: "{{ _yki_hack_codex_home_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+  when: _yki_hack_codex_home_enabled | bool
+
+- name: yki-hack | config | install Codex auth in writable home
+  ansible.builtin.copy:
+    src: "{{ yki_hack_codex_credentials_dir }}/auth.json"
+    dest: "{{ _yki_hack_codex_home_dir }}/auth.json"
+    remote_src: true
+    owner: root
+    group: root
+    mode: "0600"
+  when:
+    - _yki_hack_codex_home_enabled | bool
+    - >-
+      not ansible_check_mode or
+      (
+        _yki_hack_check_configuration_path_stats.results[3].stat.isdir
+        | default(false)
+      )
+  no_log: true
+  notify: yki-hack | handlers | restart service
+
+- name: yki-hack | config | derive runtime environment
+  ansible.builtin.set_fact:
+    _yki_hack_effective_environment: >-
+      {{
+        (
+          ((yki_hack_google_service_account_key_src | length > 0)
+            | ternary(
+                {'YKI_GOOGLE_SERVICE_ACCOUNT_KEY_PATH': '/run/secrets/google-service-account.json'},
+                {}
+              )
+          )
+          | combine(yki_hack_environment)
+          | combine(
+              ((_yki_hack_codex_home_enabled | bool)
+                | ternary(
+                    {'YKI_CODEX_HOME_DIR': _yki_hack_codex_home_container_dir},
+                    {}
+                  ))
+            )
+        )
+      }}
+  no_log: true
+
+- name: yki-hack | config | render environment file
+  ansible.builtin.template:
+    src: environment.j2
+    dest: "{{ _yki_hack_environment_file }}"
+    owner: root
+    group: root
+    mode: "0600"
+  no_log: true
+  notify: yki-hack | handlers | restart service
+  when: >-
+    not ansible_check_mode or
+    (
+      _yki_hack_check_configuration_path_stats.results[1].stat.isdir
+      | default(false)
+    )
+
+- name: yki-hack | config | render systemd unit
+  ansible.builtin.template:
+    src: yki-hack.service.j2
+    dest: "{{ _yki_hack_systemd_unit_path }}"
+    owner: root
+    group: root
+    mode: "0600"
+  register: _yki_hack_systemd_unit_template
+  notify: yki-hack | handlers | restart service

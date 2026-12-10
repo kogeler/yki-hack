@@ -1,0 +1,47 @@
+---
+# Default scenario: podman-in-podman, Debian trixie.
+driver:
+  name: podman
+platforms:
+  - name: molecule-yki-hack
+    image: docker.io/library/debian:trixie
+    pre_build_image: false
+    systemd: always
+    network: "${MP_NETWORK:-slirp4netns}"
+    security_opts:
+      - label=disable
+      - unmask=/proc/*
+      - apparmor=unconfined
+    capabilities:
+      - SYS_ADMIN
+      - SETUID
+      - SETGID
+      - NET_ADMIN
+    devices:
+      - /dev/fuse:/dev/fuse
+    command: ""
+    override_command: false
+scenario:
+  check_sequence:
+    - dependency
+    - cleanup
+    - destroy
+    - syntax
+    - create
+    - prepare
+    - check
+    - cleanup
+    - destroy
+  test_sequence:
+    - dependency
+    - cleanup
+    - destroy
+    - syntax
+    - create
+    - prepare
+    - check
+    - converge
+    - idempotence
+    - verify
+    - cleanup
+    - destroy

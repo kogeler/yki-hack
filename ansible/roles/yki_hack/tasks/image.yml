@@ -1,0 +1,103 @@
+---
+# SPDX-License-Identifier: Apache-2.0
+
+- name: yki-hack | image | render desired Containerfile content
+  ansible.builtin.set_fact:
+    _yki_hack_desired_containerfile: >-
+      {{
+        lookup(
+          'ansible.builtin.template',
+          role_path ~ '/templates/Containerfile.j2'
+        )
+      }}
+
+- name: yki-hack | image | inspect controller requirements file
+  ansible.builtin.stat:
+    path: "{{ yki_hack_project_src }}/requirements.txt"
+    checksum_algorithm: sha256
+  delegate_to: localhost
+  become: false
+  register: _yki_hack_controller_requirements_stat
+
+- name: yki-hack | image | validate controller requirements file
+  ansible.builtin.assert:
+    that:
+      - _yki_hack_controller_requirements_stat.stat.exists
+      - _yki_hack_controller_requirements_stat.stat.isreg
+    fail_msg: >-
+      The controller project must contain requirements.txt at its root.
+    quiet: true
+
+- name: yki-hack | image | inspect check-mode build directories
+  ansible.builtin.stat:
+    path: "{{ item }}"
+  loop:
+    - "{{ _yki_hack_app_dir }}"
+    - "{{ _yki_hack_runtime_dir }}"
+  register: _yki_hack_check_build_directory_stats
+  loop_control:
+    label: "{{ item }}"
+  when: ansible_check_mode
+
+- name: yki-hack | image | inspect check-mode Podman
+  ansible.builtin.command:
+    argv:
+      - podman
+      - --version
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  register: _yki_hack_check_podman
+  when: ansible_check_mode
+
+- name: yki-hack | image | render Containerfile
+  ansible.builtin.template:
+    src: Containerfile.j2
+    dest: "{{ _yki_hack_runtime_dir }}/Containerfile"
+    owner: root
+    group: root
+    mode: "0644"
+  when: >-
+    not ansible_check_mode or
+    (
+      _yki_hack_check_build_directory_stats.results[1].stat.isdir
+      | default(false)
+    )
+
+- name: yki-hack | image | derive content-addressed runtime tag
+  ansible.builtin.set_fact:
+    _yki_hack_runtime_image_tag: >-
+      {{ ((_yki_hack_controller_requirements_stat.stat.checksum ~
+           (_yki_hack_desired_containerfile | hash('sha256'))) |
+          hash('sha256'))[:16] }}
+    _yki_hack_runtime_image_ref: >-
+      {{ yki_hack_runtime_image }}:{{
+        ((_yki_hack_controller_requirements_stat.stat.checksum ~
+          (_yki_hack_desired_containerfile | hash('sha256'))) |
+         hash('sha256'))[:16]
+      }}
+
+- name: yki-hack | image | build runtime image
+  containers.podman.podman_image:
+    name: "{{ yki_hack_runtime_image }}"
+    tag: "{{ _yki_hack_runtime_image_tag }}"
+    path: "{{ yki_hack_install_dir }}"
+    build:
+      file: "{{ _yki_hack_runtime_dir }}/Containerfile"
+      extra_args: --network=host --isolation=chroot
+    state: build
+    force: "{{ yki_hack_force_rebuild }}"
+  notify: yki-hack | handlers | restart service
+  when: >-
+    not ansible_check_mode or
+    (
+      (
+        _yki_hack_check_build_directory_stats.results[0].stat.isdir
+        | default(false)
+      ) and
+      (
+        _yki_hack_check_build_directory_stats.results[1].stat.isdir
+        | default(false)
+      ) and
+      _yki_hack_check_podman.rc | default(1) == 0
+    )

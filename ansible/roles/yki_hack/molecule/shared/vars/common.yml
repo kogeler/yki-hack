@@ -1,0 +1,10 @@
+---
+yki_hack_molecule_install_dir: /opt/yki-hack
+yki_hack_molecule_role_dir: "{{ lookup('env', 'MOLECULE_PROJECT_DIRECTORY') }}"
+yki_hack_molecule_project_src: "{{ yki_hack_molecule_role_dir }}/../../.."
+yki_hack_molecule_data_src: "{{ yki_hack_molecule_role_dir }}/molecule/shared/fixtures/data"
+yki_hack_molecule_google_key_src: >-
+  {{ yki_hack_molecule_project_src }}/google-service-account.json
+yki_hack_molecule_codex_auth_controller_src: >-
+  {{ lookup('ansible.builtin.env', 'HOME') }}/.codex/auth.json
+yki_hack_molecule_codex_credentials_dir: /root/.codex

@@ -1,0 +1,6 @@
+# Complete Codex text-LLM acceptance: production supply, grammar notes, and thread canaries.
+tests/live/test_prefetch_pipeline_live.py::test_live_supply_demand_generates_inventory_and_advances_frontier
+tests/live/test_prefetch_pipeline_live.py::test_live_supply_sequential_restart_reuses_saved_inventory
+tests/live/test_grammar_notes_live.py::test_live_grammar_note_advanced_templates_are_generated_and_persisted
+tests/live/test_codex_thread_scopes_live.py::test_live_codex_each_attempt_uses_fresh_archived_thread
+tests/live/test_codex_thread_scopes_live.py::test_live_codex_generator_validator_and_injection_data_are_isolated

@@ -1,0 +1,233 @@
+---
+- name: Verify
+  hosts: all
+  gather_facts: false
+  vars_files:
+    - vars/common.yml
+  tasks:
+    - name: Wait for real service initialization
+      ansible.builtin.pause:
+        seconds: 15
+
+    - name: Collect service facts
+      ansible.builtin.service_facts:
+
+    - name: Assert service is enabled and running
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.services['podman-yki-hack.service'].state == 'running'
+          - ansible_facts.services['podman-yki-hack.service'].status == 'enabled'
+        fail_msg: yki-hack systemd service is not enabled and running.
+        quiet: true
+
+    - name: Inspect application container
+      containers.podman.podman_container_info:
+        name: yki-hack
+      register: _yki_hack_molecule_container_info
+
+    - name: Derive container mount destinations
+      ansible.builtin.set_fact:
+        _yki_hack_molecule_mount_destinations: >-
+          {{ _yki_hack_molecule_container_info.containers[0].Mounts | map(attribute='Destination') | list }}
+        _yki_hack_molecule_codex_home_mounts: >-
+          {{
+            _yki_hack_molecule_container_info.containers[0].Mounts
+            | selectattr('Destination', 'equalto', '/var/lib/yki-codex')
+            | list
+          }}
+
+    - name: Assert required bind mounts are present
+      ansible.builtin.assert:
+        that:
+          - _yki_hack_molecule_container_info.containers | length == 1
+          - "'/app' in _yki_hack_molecule_mount_destinations"
+          - "'/app/data' in _yki_hack_molecule_mount_destinations"
+          - "'/run/secrets/google-service-account.json' in _yki_hack_molecule_mount_destinations"
+          - "'/var/lib/yki-codex' in _yki_hack_molecule_mount_destinations"
+          - _yki_hack_molecule_codex_home_mounts | length == 1
+          - _yki_hack_molecule_codex_home_mounts[0].RW | bool
+        fail_msg: Container bind mounts do not match the role contract.
+        quiet: true
+
+    - name: Assert passthrough container logging is configured
+      ansible.builtin.assert:
+        that:
+          - _yki_hack_molecule_container_info.containers[0].HostConfig.LogConfig.Type == 'passthrough'
+        fail_msg: The container is not using the passthrough log driver.
+        quiet: true
+
+    - name: Validate production imports inside the real service container
+      containers.podman.podman_container_exec:
+        name: yki-hack
+        argv:
+          - python
+          - -c
+          - >-
+            import aiosqlite, codex_cli_bin, openai, openai_codex, telegram, yki;
+            from google import genai;
+            print('production-imports-ok')
+      register: _yki_hack_molecule_imports
+      changed_when: false
+
+    - name: Assert production dependencies are importable
+      ansible.builtin.assert:
+        that:
+          - "'production-imports-ok' in _yki_hack_molecule_imports.stdout"
+        quiet: true
+
+    - name: Select expected application journal message
+      ansible.builtin.set_fact:
+        _yki_hack_molecule_expected_log: >-
+          {{
+            (
+              yki_hack_container_command | default([]) | length > 0
+            ) | ternary(
+              'yki-hack-log-driver-canary',
+              'Telegram application configured successfully'
+            )
+          }}
+
+    - name: Read current service invocation ID
+      ansible.builtin.command:
+        argv:
+          - systemctl
+          - show
+          - --property=InvocationID
+          - --value
+          - podman-yki-hack.service
+      register: _yki_hack_molecule_invocation_id
+      changed_when: false
+
+    - name: Read current service invocation logs
+      ansible.builtin.command:
+        argv:
+          - journalctl
+          - "_SYSTEMD_INVOCATION_ID={{ _yki_hack_molecule_invocation_id.stdout | trim }}"
+          - --no-pager
+          - --output=cat
+      register: _yki_hack_molecule_service_logs
+      changed_when: false
+
+    - name: Select matching application journal lines
+      ansible.builtin.set_fact:
+        _yki_hack_molecule_matching_log_lines: >-
+          {{
+            _yki_hack_molecule_service_logs.stdout_lines
+            | select('search', _yki_hack_molecule_expected_log | regex_escape)
+            | list
+          }}
+
+    - name: Assert systemd captured one copy of the application output
+      ansible.builtin.assert:
+        that:
+          - _yki_hack_molecule_matching_log_lines | length == 1
+        fail_msg: >-
+          Expected exactly one application log line in the current systemd
+          invocation, found {{ _yki_hack_molecule_matching_log_lines | length }}.
+        quiet: true
+
+    - name: Assert Telegram application initialized without runtime failures
+      vars:
+        _yki_hack_molecule_combined_logs: >-
+          {{ _yki_hack_molecule_service_logs.stdout ~ _yki_hack_molecule_service_logs.stderr }}
+      ansible.builtin.assert:
+        that:
+          - "'Telegram application configured successfully' in _yki_hack_molecule_combined_logs"
+          - "'Telegram bot commands/menu configured' in _yki_hack_molecule_combined_logs"
+          - "'Traceback (most recent call last)' not in _yki_hack_molecule_combined_logs"
+          - "'Conflict: terminated by other getUpdates request' not in _yki_hack_molecule_combined_logs"
+        fail_msg: >-
+          The real bot did not complete Telegram initialization or logged a
+          polling/runtime failure. Inspect podman-yki-hack.service journal.
+        quiet: true
+      when: yki_hack_container_command | default([]) | length == 0
+
+    - name: Write through the data bind mount
+      containers.podman.podman_container_exec:
+        name: yki-hack
+        argv:
+          - python
+          - -c
+          - "from pathlib import Path; Path('/app/data/container-write.txt').write_text('writable')"
+      changed_when: false
+
+    - name: Read container-created data from the host
+      ansible.builtin.slurp:
+        src: "{{ yki_hack_molecule_install_dir }}/data/container-write.txt"
+      register: _yki_hack_molecule_container_write
+
+    - name: Assert data mount is writable and host-persistent
+      ansible.builtin.assert:
+        that:
+          - _yki_hack_molecule_container_write.content | b64decode == 'writable'
+        quiet: true
+
+    - name: Validate Codex home, credentials, and bundled runtime
+      containers.podman.podman_container_exec:
+        name: yki-hack
+        argv:
+          - python
+          - -c
+          - >-
+            from pathlib import Path;
+            from codex_cli_bin import bundled_codex_path;
+            from yki.config import Settings;
+            settings = Settings();
+            assert settings.codex_home_dir == Path('/var/lib/yki-codex');
+            assert (settings.codex_home_dir / 'auth.json').is_file();
+            assert (settings.codex_home_dir / 'auth.json').read_bytes();
+            assert ((settings.codex_home_dir / 'auth.json').stat().st_mode & 0o777) == 0o600;
+            assert bundled_codex_path().is_file();
+            (settings.codex_home_dir / 'molecule-thread-state.txt').write_text('writable');
+            print('codex-runtime-layout-ok')
+      register: _yki_hack_molecule_codex_layout
+      changed_when: false
+
+    - name: Assert Codex runtime layout is usable
+      ansible.builtin.assert:
+        that:
+          - "'codex-runtime-layout-ok' in _yki_hack_molecule_codex_layout.stdout"
+        quiet: true
+
+    - name: Inspect synchronized source and exclusions
+      ansible.builtin.stat:
+        path: "{{ item }}"
+      loop:
+        - "{{ yki_hack_molecule_install_dir }}/app/pyproject.toml"
+        - "{{ yki_hack_molecule_install_dir }}/app/src/yki/__main__.py"
+        - "{{ yki_hack_molecule_install_dir }}/app/stale.txt"
+        - "{{ yki_hack_molecule_install_dir }}/app/.git"
+        - "{{ yki_hack_molecule_install_dir }}/app/.env"
+      register: _yki_hack_molecule_source_stats
+
+    - name: Assert source synchronization and exclusions
+      ansible.builtin.assert:
+        that:
+          - _yki_hack_molecule_source_stats.results[0].stat.isreg
+          - _yki_hack_molecule_source_stats.results[1].stat.isreg
+          - not _yki_hack_molecule_source_stats.results[2].stat.exists
+          - not _yki_hack_molecule_source_stats.results[3].stat.exists
+          - not _yki_hack_molecule_source_stats.results[4].stat.exists
+        fail_msg: Application source synchronization produced unexpected files.
+        quiet: true
+
+    - name: Inspect Debian runtime and Python version
+      containers.podman.podman_container_exec:
+        name: yki-hack
+        argv:
+          - python
+          - -c
+          - >-
+            import pathlib, platform;
+            print(pathlib.Path('/etc/os-release').read_text());
+            print(platform.python_version())
+      register: _yki_hack_molecule_runtime
+      changed_when: false
+
+    - name: Assert official Python Debian runtime is in use
+      ansible.builtin.assert:
+        that:
+          - "'ID=debian' in _yki_hack_molecule_runtime.stdout"
+          - _yki_hack_molecule_runtime.stdout_lines[-1] is match('^3\\.13\\.')
+        fail_msg: "Unexpected runtime: {{ _yki_hack_molecule_runtime.stdout }}"
+        quiet: true

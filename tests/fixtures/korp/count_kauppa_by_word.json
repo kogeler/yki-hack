@@ -1,0 +1,20 @@
+{
+  "corpora": {
+    "YLENEWS_FI_2024_S": {
+      "absolute": {
+        "kauppa": 120,
+        "kaupan": 65,
+        "kaupassa": 40
+      },
+      "relative": {
+        "kauppa": 4.8,
+        "kaupan": 2.6,
+        "kaupassa": 1.6
+      },
+      "sums": {
+        "absolute": 225,
+        "relative": 9.0
+      }
+    }
+  }
+}
